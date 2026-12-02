@@ -18,6 +18,9 @@ and a JACK standalone app.
 - **Three modes** per machine (MODE A/B/C), giving the nine combinations
   of the original: head 1/2/3, head pairs 1+2 / 2+3 / 1+3, or double
   speed / normal speed / sound-on-sound.
+- **Single C sound-on-sound:** a 10 s (TIME left of noon) or 20 s
+  (right of noon) tape loop with record always on, layering each pass;
+  CLEAR mutes the record head and erases the loop as it passes.
 - Variable-speed tape transport with fractional-delay playback heads, so
   turning TIME while playing glides in pitch like a tape machine.
 - Record and playback equalisation, tape saturation and bias, tape-age
@@ -26,7 +29,7 @@ and a JACK standalone app.
 - A dispersive spring reverb, an analogue-style dry/wet mix (50/50 at
   3 o'clock) and a ±3 dB output boost/cut.
 - Stereo in / stereo out; a little width in multi-head mode.
-- **CPU:** about 0.3 % of one x86-64 core at 48 kHz in 256-sample blocks
+- **CPU:** about 0.4 % of one x86-64 core at 48 kHz in 256-sample blocks
   (`make cpu`); a Pi 4 is roughly an order of magnitude slower, so still
   a few percent.
 
@@ -46,6 +49,7 @@ and a JACK standalone app.
 | BOOST | 0–10 | ±3 dB output trim, unity at noon |
 | TAPE HEAD | Fixed / Multi / Single | The three machines |
 | MODE | A / B / C | Head selection or speed, per machine |
+| SOS CLEAR | off/on | Single C only: mutes the record head, erasing the loop as the tape passes (hold for one loop length in the desktop UI) |
 
 ### Delay ranges (from the v2 manual)
 
@@ -53,7 +57,7 @@ and a JACK standalone app.
 |---|---|---|---|
 | Fixed | 50–250 ms | 150–750 ms | 300 ms–1.5 s |
 | Multi | 240 ms–1.2 s (heads 1+2) | 240 ms–1.2 s (heads 2+3) | 240 ms–1.2 s (heads 1+3) |
-| Single | 25–770 ms (double speed) | 50 ms–1.5 s (normal speed) | Sound-on-sound (see below) |
+| Single | 25–770 ms (double speed) | 50 ms–1.5 s (normal speed) | Sound-on-sound: 10 s loop (double speed) / 20 s (normal speed) |
 
 The fixed head spacings are in a 1:3:6 ratio; the single ranges are exactly
 2× apart, matching the double-speed motor. The multi pair keeps the
@@ -106,7 +110,7 @@ make test-all
 
 - `test` — raw LV2 harness: echo timing for every head/mode, bypass
   exactness, the mix law, tape-age darkening, 44.1–192 kHz, odd block
-  sizes, idle hiss.
+  sizes, idle hiss, and the Single C 10 s SOS repeat.
 - `test-clap` — load, activate, process, parameters, GUI extension.
 - `test-ui` — real UI under Xvfb/XTest: host values, drags, wheel,
   double-click, lever clicks, footswitch, resizing, program repaint.
@@ -124,9 +128,12 @@ modgui match. All positions are snapped to whole CSS pixels.
 
 Documented honestly; the pedal's DSP is proprietary and was not copied.
 
-- **Sound-on-sound (Single C) is not implemented yet.** It currently uses
-  the Single B range; a tape-loop SOS mode with splice points and bulk
-  erase is the next feature.
+- **Sound-on-sound (Single C)** is a fixed 10 s/20 s loop: splice points
+  are not implemented yet, the loop runs at unity feedback without the
+  pedal's double-speed pitch shift, and the A/B tape content is not
+  carried into C (our A/B are echo paths, not a shared tape buffer).
+  CLEAR mutes the record head while held (desktop UI) or toggled
+  (modgui); it takes one full loop pass to erase.
 - The TIME law between the documented endpoints is exponential; the
   original's exact taper is not published.
 - Wow/flutter rates and depths, the crinkle behaviour, the bias law, the

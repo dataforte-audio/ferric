@@ -26,6 +26,8 @@ import("stdfaust.lib");
 
 D_MAX = 1.8;                        // s, longest echo + modulation room
 DMAX  = int(D_MAX*ma.SR) + 8;
+SOS_MAX = 20.5;                     // s, Single C loop (20 s normal + headroom)
+SOSMAX  = int(SOS_MAX*ma.SR) + 8;
 
 // ====================================================================
 //  Controls (pot positions 0..10, as on the pedal)
@@ -45,9 +47,17 @@ boost   = hslider("boost[name:BOOST/CUT]", 5.0, 0.0, 10.0, 0.001) : si.smooth(0.
 head = nentry("head[name:TAPE HEAD]", 0, 0, 2, 1);
 // 0 A, 1 B, 2 C
 mode = nentry("mode[name:MODE]", 0, 0, 2, 1);
+// momentary erase button for Single C (sound-on-sound)
+sos_clear = nentry("sos_clear[name:SOS CLEAR]", 0, 0, 1, 1);
 
 ih = int(head + 0.5);
 im = int(mode + 0.5);
+
+// Single C is the sound-on-sound tape loop; it uses head 1's line with a
+// long delay and unity feedback. TIME left of noon = 10 s (double speed),
+// right of noon = 20 s (normal speed). The mode test is written inline
+// (rather than as a separate boolean signal) because Faust 2.85 drops
+// outer signals used through a named global in this context.
 
 // ====================================================================
 //  Time mapping
@@ -69,7 +79,8 @@ d_single = ba.if(im == 0, d_sing_a, d_sing_b);
 r_multi = ba.if(im == 0, 0.5, ba.if(im == 1, 0.667, 0.333));
 
 // Per-machine head delays (seconds, before wow/flutter).
-dA = ba.if(ih == 0, d_fixed, ba.if(ih == 1, d_multi*r_multi, d_single));
+dA_norm = ba.if(ih == 0, d_fixed, ba.if(ih == 1, d_multi*r_multi, d_single));
+dA = ba.if(ih == 2, ba.if(im == 2, ba.if(time < 5.0, 10.0, 20.0), d_single), dA_norm);
 dB = ba.if(ih == 0, d_fixed*3,  ba.if(ih == 1, d_multi, 0.0));
 dC = ba.if(ih == 0, d_fixed*6,  0.0);
 
@@ -148,8 +159,17 @@ play_eq(x) = fi.low_shelf1(low_db, 120,
 // i.e. a tape echo with the record and playback equalisation inside
 // the repeat loop, so every pass loses a little more bandwidth.
 fb = 1.02*pow(repeats/10, 1.25);
+// SOS runs the loop at unity feedback; CLEAR mutes the record head while
+// held, so the tape erases as it passes.
+fbA = ba.if(ih == 2, ba.if(im == 2, 1.0, fb), fb);
+wgA = ba.if(ih == 2, ba.if(im == 2, ba.if(sos_clear > 0.5, 0.0, 1.0), 1.0), 1.0);
+monA = ba.if(ih == 2, ba.if(im == 2, 0.5, 0.0), 0.0);
 
-tapehead(x, dsec) = loop ~ (0.0) with {
+tapehead_sos(x, dsec, fbg, wg, mon) = (loop ~ _ with {
+    loop(p) = rec_eq(x*wg + fbg*p) : de.fdelay(SOSMAX, max(1.0, dsec)) : age_lp;
+}) + mon*x;
+
+tapehead(x, dsec) = loop ~ _ with {
     loop(p) = rec_eq(x + fb*p) : de.fdelay(DMAX, max(1.0, dsec)) : age_lp;
 };
 
@@ -211,15 +231,22 @@ out_g = ba.db2linear((boost - 5.0)/5.0*3.0);
 hiss = (no.noise : fi.highpass(1, 1800) : fi.lowpass(1, 9000))
        *(0.0005 + 0.0009*age/10);
 
+// --- Single C: sound-on-sound tape loop -------------------------
+// A 10 s loop at double speed (TIME left of noon) or 20 s at normal
+// speed. Record is always on: the input is written into the loop and
+// the read head walks through the last loop length, so each pass
+// adds the previous layers. A short burst of zeros (SOS CLEAR) wipes
+// the loop as the tape passes the erase head.
 make(xl, xr) = l, r with {
     x = 0.5*(xl + xr);
     // Fixed plays one head, multi two, single one; gA/gB/gC select them.
-    hA = tapehead(x, dA_s)*gA*wet_trim;
+    hA = tapehead_sos(x, dA_s, fbA, wgA, monA)*gA*wet_trim;
     hB = tapehead(x, dB_s)*gB*wet_trim;
     hC = tapehead(x, dC_s)*gC*wet_trim;
     // A little stereo width: in multi mode the two heads lean L/R.
     wl = ((hA + 0.72*hB + hC) : play_eq) + hiss;
     wr = ((0.72*hA + hB + hC) : play_eq) + hiss;
+
     w  = 0.5*(wl + wr);
     wc = w*dip + crackf;
     sp = spring_tank(wc);

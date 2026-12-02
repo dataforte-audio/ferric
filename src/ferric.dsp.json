@@ -1,0 +1,264 @@
+{
+	"name": "Ferric",
+	"filename": "ferric.dsp",
+	"version": "2.85.9",
+	"compile_options": "-lang cpp -fpga-mem-th 4 -ct 1 -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0",
+	"library_list": ["/usr/share/faust/stdfaust.lib","/usr/share/faust/signals.lib","/usr/share/faust/noises.lib","/usr/share/faust/filters.lib","/usr/share/faust/maths.lib","/usr/share/faust/platform.lib","/usr/share/faust/basics.lib","/usr/share/faust/oscillators.lib","/usr/share/faust/delays.lib"],
+	"include_pathnames": ["/usr/share/faust","/usr/local/share/faust","/usr/share/faust","src","/home/tst/Work/Dataforte/stom-pi/ferric/src"],
+	"size": 20986756,
+	"inputs": 2,
+	"outputs": 2,
+	"meta": [ 
+		{ "author": "Dataforte" },
+		{ "basics.lib/name": "Faust Basic Element Library" },
+		{ "basics.lib/version": "1.22.0" },
+		{ "category": "Delay" },
+		{ "compile_options": "-lang cpp -fpga-mem-th 4 -ct 1 -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0" },
+		{ "delays.lib/name": "Faust Delay Library" },
+		{ "delays.lib/version": "1.2.0" },
+		{ "description": "Tape echo with three virtual tape machines (fixed, multi and single head), each with three modes, modelled from the documented behaviour of the Strymon El Capistan v2: a variable-speed tape transport with fractional-delay playback heads, record/playback equalisation, tape saturation and bias, tape age bandwidth loss, wow and flutter, tape crinkle, low-end contour, a spring reverb and an analogue-style dry/wet mix. The delay ranges and head/mode meanings follow the published manual; the tape channel is an original physical model, not a copy of the pedal's firmware." },
+		{ "filename": "ferric.dsp" },
+		{ "filters.lib/fir:author": "Julius O. Smith III" },
+		{ "filters.lib/fir:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/fir:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/high_shelf1:author": "Julius O. Smith III" },
+		{ "filters.lib/high_shelf1:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/high_shelf1:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/highpass:author": "Julius O. Smith III" },
+		{ "filters.lib/highpass:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/iir:author": "Julius O. Smith III" },
+		{ "filters.lib/iir:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/iir:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/low_shelf1:author": "Julius O. Smith III" },
+		{ "filters.lib/low_shelf1:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/low_shelf1:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/lowpass0_highpass1": "MIT-style STK-4.3 license" },
+		{ "filters.lib/lowpass0_highpass1:author": "Julius O. Smith III" },
+		{ "filters.lib/lowpass:author": "Julius O. Smith III" },
+		{ "filters.lib/lowpass:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/lowpass:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/name": "Faust Filters Library" },
+		{ "filters.lib/peak_eq:author": "Julius O. Smith III" },
+		{ "filters.lib/peak_eq:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/peak_eq:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/tf1:author": "Julius O. Smith III" },
+		{ "filters.lib/tf1:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/tf1:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/tf1s:author": "Julius O. Smith III" },
+		{ "filters.lib/tf1s:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/tf1s:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/tf2:author": "Julius O. Smith III" },
+		{ "filters.lib/tf2:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/tf2:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/tf2s:author": "Julius O. Smith III" },
+		{ "filters.lib/tf2s:copyright": "Copyright (C) 2003-2019 by Julius O. Smith III <jos@ccrma.stanford.edu>" },
+		{ "filters.lib/tf2s:license": "MIT-style STK-4.3 license" },
+		{ "filters.lib/version": "1.7.1" },
+		{ "id": "ferric" },
+		{ "license": "GPL-2.0-or-later" },
+		{ "maths.lib/author": "GRAME" },
+		{ "maths.lib/copyright": "GRAME" },
+		{ "maths.lib/license": "LGPL with exception" },
+		{ "maths.lib/name": "Faust Math Library" },
+		{ "maths.lib/version": "2.9.0" },
+		{ "name": "Ferric" },
+		{ "noises.lib/name": "Faust Noise Generator Library" },
+		{ "noises.lib/version": "1.5.0" },
+		{ "oscillators.lib/name": "Faust Oscillator Library" },
+		{ "oscillators.lib/version": "1.7.0" },
+		{ "platform.lib/name": "Generic Platform Library" },
+		{ "platform.lib/version": "1.3.0" },
+		{ "signals.lib/name": "Faust Routing Library" },
+		{ "signals.lib/version": "1.6.0" }
+	],
+	"ui": [ 
+		{
+			"type": "vgroup",
+			"label": "Ferric",
+			"items": [ 
+				{
+					"type": "hslider",
+					"label": "age",
+					"varname": "fHslider1",
+					"shortname": "age",
+					"address": "/Ferric/age",
+					"meta": [
+						{ "name": "TAPE AGE" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "bias",
+					"varname": "fHslider2",
+					"shortname": "bias",
+					"address": "/Ferric/bias",
+					"meta": [
+						{ "name": "TAPE BIAS" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "boost",
+					"varname": "fHslider9",
+					"shortname": "boost",
+					"address": "/Ferric/boost",
+					"meta": [
+						{ "name": "BOOST/CUT" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "crinkle",
+					"varname": "fHslider0",
+					"shortname": "crinkle",
+					"address": "/Ferric/crinkle",
+					"meta": [
+						{ "name": "TAPE CRINKLE" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "nentry",
+					"label": "head",
+					"varname": "fEntry0",
+					"shortname": "head",
+					"address": "/Ferric/head",
+					"meta": [
+						{ "name": "TAPE HEAD" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 2,
+					"step": 1
+				},
+				{
+					"type": "hslider",
+					"label": "lowend",
+					"varname": "fHslider6",
+					"shortname": "lowend",
+					"address": "/Ferric/lowend",
+					"meta": [
+						{ "name": "LOW END CONTOUR" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "mix",
+					"varname": "fHslider8",
+					"shortname": "mix",
+					"address": "/Ferric/mix",
+					"meta": [
+						{ "name": "MIX" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "nentry",
+					"label": "mode",
+					"varname": "fEntry1",
+					"shortname": "mode",
+					"address": "/Ferric/mode",
+					"meta": [
+						{ "name": "MODE" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 2,
+					"step": 1
+				},
+				{
+					"type": "hslider",
+					"label": "repeats",
+					"varname": "fHslider3",
+					"shortname": "repeats",
+					"address": "/Ferric/repeats",
+					"meta": [
+						{ "name": "REPEATS" }
+					],
+					"init": 3,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "nentry",
+					"label": "sos_clear",
+					"varname": "fEntry2",
+					"shortname": "sos_clear",
+					"address": "/Ferric/sos_clear",
+					"meta": [
+						{ "name": "SOS CLEAR" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 1,
+					"step": 1
+				},
+				{
+					"type": "hslider",
+					"label": "spring",
+					"varname": "fHslider7",
+					"shortname": "spring",
+					"address": "/Ferric/spring",
+					"meta": [
+						{ "name": "SPRING" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "time",
+					"varname": "fHslider5",
+					"shortname": "time",
+					"address": "/Ferric/time",
+					"meta": [
+						{ "name": "TIME" }
+					],
+					"init": 5,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				},
+				{
+					"type": "hslider",
+					"label": "wow",
+					"varname": "fHslider4",
+					"shortname": "wow",
+					"address": "/Ferric/wow",
+					"meta": [
+						{ "name": "WOW" }
+					],
+					"init": 0,
+					"min": 0,
+					"max": 10,
+					"step": 0.001
+				}
+			]
+		}
+	]
+}

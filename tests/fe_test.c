@@ -43,8 +43,8 @@ struct _LV2_Descriptor {
 enum { P_IN_L = 0, P_IN_R = 1, P_OUT_L = 2, P_OUT_R = 3,
        P_TIME = 4, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
        P_BIAS, P_CRINKLE, P_LOWEND, P_BOOST, P_HEAD, P_MODE,
-       P_ENABLED };
-enum { NCTRL = 12 };
+       P_SOS_CLEAR, P_ENABLED };
+enum { NCTRL = 13 };
 
 #define BLOCK 512
 
@@ -77,6 +77,7 @@ defaults(void)
   ctrl[9] = 5.0f;   /* boost */
   ctrl[10] = 0.0f;  /* head: fixed */
   ctrl[11] = 0.0f;  /* mode: A */
+  ctrl[12] = 0.0f;  /* SOS clear */
 }
 
 static LV2_Handle
@@ -269,6 +270,25 @@ main(int argc, char **argv)
   test_timing(44100, 0, 0, 0.0, 0.050, "Fixed A at 44.1 kHz", 0.008);
   test_timing(96000, 0, 0, 0.0, 0.050, "Fixed A at 96 kHz", 0.008);
   test_timing(192000, 2, 1, 10.0, 1.500, "Single B TIME 10 at 192 kHz", 0.020);
+
+  /* Single C: sound-on-sound loop. TIME left of noon is a 10 s loop; an
+     impulse written at t=0 comes back when the read head wraps at 10 s. */
+  {
+    defaults();
+    ctrl[0] = 0.0f; ctrl[10] = 2.0f; ctrl[11] = 2.0f;
+    LV2_Handle h = open_plugin(48000);
+    warm(h, 48000, 1.5);
+    double sr2;
+    float *buf = impulse_response(h, 48000, 10.6, &sr2);
+    double pk;
+    double t = peak_time(buf, 48000, 9.8, 10.5, &pk);
+    char msg[160];
+    snprintf(msg, sizeof(msg), "Single C SOS loop repeats at %.2f s (expected 10.0), %.1f dB",
+             t, db(pk));
+    check(fabs(t - 10.0) < 0.05 && pk > 0.005, msg);
+    free(buf);
+    close_plugin(h);
+  }
 
   test_block_independence();
 

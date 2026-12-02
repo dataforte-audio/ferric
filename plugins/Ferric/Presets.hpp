@@ -5,7 +5,7 @@
  * Edit the JSON and run `make presets`.
  *
  * Parameter order (must match the Parameters enum in
- * DistrhoPluginInfo.h): time, wow, age, mix, spring, repeats, bias, crinkle, lowend, boost, head, mode
+ * DistrhoPluginInfo.h): time, wow, age, mix, spring, repeats, bias, crinkle, lowend, boost, head, mode, sos_clear
  *
  * Copyright (C) 2026 Dataforte
  * SPDX-License-Identifier: GPL-2.0-or-later
@@ -15,25 +15,25 @@
 
 namespace preset_data {
 
-constexpr unsigned kParamCount = 12;
+constexpr unsigned kParamCount = 13;
 
 struct Entry {
     const char* name;
     float value[kParamCount];   // in the DistrhoPluginInfo.h order
 };
 
-constexpr Entry kDefaults = { "Default", { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f, 5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f } };
+constexpr Entry kDefaults = { "Default", { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f, 5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f } };
 
 constexpr Entry kEntries[] = {
-    { "Factory - fresh tape, fixed head 1", { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f, 5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f } },
-    { "Slapback - short fixed head, few repeats", { 2.0f, 1.0f, 2.0f, 4.0f, 0.0f, 2.0f, 4.0f, 3.0f, 5.0f, 5.0f, 0.0f, 0.0f } },
-    { "Dotted eighth - fixed head 2", { 5.0f, 2.0f, 3.0f, 5.0f, 0.0f, 4.0f, 5.0f, 4.0f, 5.0f, 5.0f, 0.0f, 1.0f } },
-    { "Tape ballad - long fixed head 3", { 6.5f, 4.5f, 6.0f, 5.5f, 0.0f, 5.0f, 6.0f, 5.0f, 5.0f, 5.0f, 0.0f, 2.0f } },
-    { "Multi rhythm - heads 1 and 2", { 5.0f, 3.0f, 4.0f, 5.0f, 0.0f, 4.0f, 5.0f, 4.0f, 5.0f, 5.0f, 1.0f, 0.0f } },
-    { "Worn machine - single head, heavy wow", { 5.0f, 9.0f, 9.0f, 5.0f, 0.0f, 4.0f, 7.0f, 9.0f, 6.0f, 5.0f, 2.0f, 1.0f } },
-    { "Spring wash - long repeats into the tank", { 7.5f, 3.0f, 4.0f, 7.0f, 7.0f, 6.0f, 5.0f, 4.0f, 5.0f, 5.0f, 0.0f, 2.0f } },
-    { "Infinite - repeats at saturation", { 5.0f, 2.0f, 3.0f, 6.0f, 0.0f, 10.0f, 5.0f, 3.0f, 5.0f, 5.0f, 0.0f, 1.0f } },
-    { "Bright under-bias - extra high end", { 3.0f, 0.5f, 0.0f, 4.5f, 0.0f, 3.0f, 1.5f, 2.0f, 3.0f, 5.0f, 0.0f, 0.0f } },
+    { "Factory - fresh tape, fixed head 1", { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f, 5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f } },
+    { "Slapback - short fixed head, few repeats", { 2.0f, 1.0f, 2.0f, 4.0f, 0.0f, 2.0f, 4.0f, 3.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f } },
+    { "Dotted eighth - fixed head 2", { 5.0f, 2.0f, 3.0f, 5.0f, 0.0f, 4.0f, 5.0f, 4.0f, 5.0f, 5.0f, 0.0f, 1.0f, 0.0f } },
+    { "Tape ballad - long fixed head 3", { 6.5f, 4.5f, 6.0f, 5.5f, 0.0f, 5.0f, 6.0f, 5.0f, 5.0f, 5.0f, 0.0f, 2.0f, 0.0f } },
+    { "Multi rhythm - heads 1 and 2", { 5.0f, 3.0f, 4.0f, 5.0f, 0.0f, 4.0f, 5.0f, 4.0f, 5.0f, 5.0f, 1.0f, 0.0f, 0.0f } },
+    { "Worn machine - single head, heavy wow", { 5.0f, 9.0f, 9.0f, 5.0f, 0.0f, 4.0f, 7.0f, 9.0f, 6.0f, 5.0f, 2.0f, 1.0f, 0.0f } },
+    { "Spring wash - long repeats into the tank", { 7.5f, 3.0f, 4.0f, 7.0f, 7.0f, 6.0f, 5.0f, 4.0f, 5.0f, 5.0f, 0.0f, 2.0f, 0.0f } },
+    { "Infinite - repeats at saturation", { 5.0f, 2.0f, 3.0f, 6.0f, 0.0f, 10.0f, 5.0f, 3.0f, 5.0f, 5.0f, 0.0f, 1.0f, 0.0f } },
+    { "Bright under-bias - extra high end", { 3.0f, 0.5f, 0.0f, 4.5f, 0.0f, 3.0f, 1.5f, 2.0f, 3.0f, 5.0f, 0.0f, 0.0f, 0.0f } },
 };
 constexpr unsigned kCount = sizeof(kEntries) / sizeof(kEntries[0]);
 

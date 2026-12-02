@@ -41,7 +41,7 @@ constexpr RGB kRustDark    { 0.376, 0.137, 0.059 };
 constexpr RGB kEtchLight   { 0.988, 0.965, 0.906 };
 
 // ---- control layout --------------------------------------------------
-enum Kind { kKnob, kSelector, kFootswitch };
+enum Kind { kKnob, kSelector, kFootswitch, kButton };
 
 struct Control {
     int    param;      // DPF parameter index
@@ -56,7 +56,7 @@ struct Control {
 // parameter indices (mirrors DistrhoPluginInfo.h)
 enum { P_TIME, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
        P_BIAS, P_CRINKLE, P_LOWEND, P_BOOST, P_HEAD, P_MODE,
-       P_BYPASS, P_COUNT };
+       P_SOS_CLEAR, P_BYPASS, P_COUNT };
 
 // All centres and film boxes are multiples of 1.25 design units, so the
 // modgui's CSS pixels (design * 0.8) land on whole pixels.
@@ -83,13 +83,14 @@ constexpr Control kControls[] = {
     { P_BOOST,   kKnob,       X_SMALL[3], Y_SMALL, R_SMALL, 0, 10, "BOOST", "boost" },
     { P_HEAD,    kSelector,   X_SEL[0],   Y_SEL,   R_SEL,   0, 2,  "TAPE HEAD", "head" },
     { P_MODE,    kSelector,   X_SEL[1],   Y_SEL,   R_SEL,   0, 2,  "MODE", "mode" },
+    { P_SOS_CLEAR, kButton,   250.0,      490.0,   16.0,    0, 1,  "CLEAR", "sos_clear" },
     { P_BYPASS,  kFootswitch, FOOT_X,     FOOT_Y,  R_FOOT,  0, 1,  "ON", "bypass" },
 };
 constexpr int kNumControls = sizeof(kControls) / sizeof(kControls[0]);
 
 struct State {
     float value[P_COUNT] = { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f,
-                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f };
+                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 };
 
 // ---- helpers ---------------------------------------------------------
@@ -297,6 +298,48 @@ inline void lever3(cairo_t* cr, double cx, double cy, int pos)
     cairo_fill(cr);
 }
 
+
+// Small chrome momentary button for the SOS clear action.
+inline void button(cairo_t* cr, double cx, double cy, double r, bool pressed)
+{
+    const double off = pressed ? 1.2 : 0.0;
+    cairo_pattern_t* sh = cairo_pattern_create_radial(cx + 2, cy + 3, r * 0.8,
+                                                      cx + 2, cy + 3, r * 1.5);
+    cairo_pattern_add_color_stop_rgba(sh, 0, 0, 0, 0, 0.45);
+    cairo_pattern_add_color_stop_rgba(sh, 1, 0, 0, 0, 0.0);
+    cairo_arc(cr, cx + 2, cy + 3, r * 1.5, 0, 2 * M_PI);
+    cairo_set_source(cr, sh);
+    cairo_fill(cr);
+    cairo_pattern_destroy(sh);
+
+    cairo_arc(cr, cx, cy, r, 0, 2 * M_PI);
+    cairo_pattern_t* ring = cairo_pattern_create_linear(cx - r, cy - r, cx + r, cy + r);
+    cairo_pattern_add_color_stop_rgb(ring, 0, 0.86, 0.86, 0.84);
+    cairo_pattern_add_color_stop_rgb(ring, 1, 0.32, 0.32, 0.31);
+    cairo_set_source(cr, ring);
+    cairo_fill_preserve(cr);
+    cairo_pattern_destroy(ring);
+    cairo_set_source_rgba(cr, 0, 0, 0, 0.6);
+    cairo_set_line_width(cr, 0.8);
+    cairo_stroke(cr);
+
+    cairo_arc(cr, cx, cy + off, r * 0.66, 0, 2 * M_PI);
+    cairo_pattern_t* top = cairo_pattern_create_radial(cx - r * 0.25, cy - r * 0.3 + off,
+                                                       0.5, cx, cy + off, r * 0.75);
+    if (pressed) {
+        cairo_pattern_add_color_stop_rgb(top, 0, 0.55, 0.55, 0.53);
+        cairo_pattern_add_color_stop_rgb(top, 1, 0.22, 0.22, 0.21);
+    } else {
+        cairo_pattern_add_color_stop_rgb(top, 0, 0.98, 0.98, 0.96);
+        cairo_pattern_add_color_stop_rgb(top, 1, 0.48, 0.48, 0.46);
+    }
+    cairo_set_source(cr, top);
+    cairo_fill_preserve(cr);
+    cairo_pattern_destroy(top);
+    cairo_set_source_rgba(cr, 0, 0, 0, 0.5);
+    cairo_stroke(cr);
+}
+
 inline void footswitch(cairo_t* cr, double cx, double cy)
 {
     const double rn = 19;
@@ -367,6 +410,7 @@ enum Layer {
     kLayerSmall     = 1 << 2,
     kLayerSelectors = 1 << 3,
     kLayerLed       = 1 << 4,
+    kLayerButtons   = 1 << 5,
     kLayerAll       = 0xffff
 };
 
@@ -455,10 +499,12 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         set(cr, kEtchLight);
         fe_brand::draw(cr, W / 2, 550, 16.0);
 
-        // footswitch and its LED
+        // footswitch, its LED, and the SOS clear button
         footswitch(cr, FOOT_X, FOOT_Y);
         text(cr, "ON", LED_X, LED_Y + 17, 7.5, kEtchLight, kCenter, true,
              "DejaVu Sans", 0.0, 24.0);
+        text(cr, "CLEAR", 250.0, 514.0, 7.0, kEtchLight, kCenter, true,
+             "DejaVu Sans", 0.0, 34.0);
     }
 
     if (layers & kLayerKnobs) {
@@ -478,6 +524,8 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
     }
     if (layers & kLayerLed)
         led(cr, LED_X, LED_Y, s.value[P_BYPASS] < 0.5f);
+    if (layers & kLayerButtons)
+        button(cr, 250.0, 490.0, 16.0, s.value[P_SOS_CLEAR] > 0.5f);
 }
 
 } // namespace fe_art

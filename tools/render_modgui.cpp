@@ -26,6 +26,7 @@ using namespace fe_art;
 static constexpr double CSS_SCALE = 0.8;
 static constexpr double IMG_SCALE = 2.0;
 static constexpr int KNOB_FRAMES = 61;
+static constexpr double BOX_BTN = 40.0;
 
 static bool g_fractional = false;
 
@@ -85,8 +86,9 @@ static bool write_modgui_text(const std::string& dir)
         "    <div mod-role=\"drag-handle\" class=\"mod-drag-handle\"></div>\n";
     for (const Control& c : kControls) {
         if (c.kind == kFootswitch || c.param == P_BYPASS) continue;
-        const char* kind = c.kind == kSelector ? "fe-sel"
-                         : (c.r > 20.0 ? "fe-knob" : "fe-small");
+        const char* kind = c.kind == kButton ? "fe-btn"
+                         : (c.kind == kSelector ? "fe-sel"
+                            : (c.r > 20.0 ? "fe-knob" : "fe-small"));
         html += std::string("    <div class=\"") + kind + " fe-" + c.symbol +
                 "\" mod-role=\"input-control-port\" mod-port-symbol=\"" + c.symbol +
                 "\" mod-widget=\"film\"></div>\n";
@@ -101,16 +103,18 @@ static bool write_modgui_text(const std::string& dir)
     css += ".fe-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
-    css += ".fe-pedal .fe-knob, .fe-pedal .fe-small, .fe-pedal .fe-sel,"
+    css += ".fe-pedal .fe-knob, .fe-pedal .fe-small, .fe-pedal .fe-sel, .fe-pedal .fe-btn,"
            " .fe-pedal .fe-led, .fe-pedal .fe-foot"
            " { position: absolute; cursor: pointer; z-index: 30; }\n";
 
     for (const Control& c : kControls) {
         if (c.param == P_BYPASS || c.kind == kFootswitch) continue;
         const bool large = (c.kind == kKnob && c.r > 20.0);
-        const char* img = c.kind == kSelector ? "sel.png" : (large ? "knob.png" : "smallknob.png");
-        const int frames = c.kind == kSelector ? 3 : KNOB_FRAMES;
-        const double box = c.kind == kSelector ? BOX_SEL : (large ? BOX_KNOB : BOX_SMALL);
+        const bool btn = (c.kind == kButton);
+        const char* img = btn ? "sos.png"
+                         : (c.kind == kSelector ? "sel.png" : (large ? "knob.png" : "smallknob.png"));
+        const int frames = btn ? 2 : (c.kind == kSelector ? 3 : KNOB_FRAMES);
+        const double box = btn ? BOX_BTN : (c.kind == kSelector ? BOX_SEL : (large ? BOX_KNOB : BOX_SMALL));
         css += std::string(".fe-pedal .fe-") + c.symbol + " { " + place(c.x, c.y, box) +
                " " + film(img, frames, box) + " }\n";
     }
@@ -220,6 +224,9 @@ int main(int argc, char** argv)
     });
     ok &= strip(dir + "/led.png", 2, BOX_LED, sc, [](cairo_t* cr, int i) {
         led(cr, 0, 0, i == 1);
+    });
+    ok &= strip(dir + "/sos.png", 2, BOX_BTN, sc, [](cairo_t* cr, int i) {
+        button(cr, 0, 0, 16.0, i == 1);
     });
 
     ok &= pedal(dir + "/screenshot.png", kLayerAll, CSS_SCALE);

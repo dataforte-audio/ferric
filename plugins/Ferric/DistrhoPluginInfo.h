@@ -47,6 +47,7 @@ enum Parameters {
     kParamBoost,
     kParamHead,
     kParamMode,
+    kParamSosClear,
     kParamBypass,
     kParamCount
 };

@@ -1,20 +1,78 @@
 {
   "$comment": "Source of truth for the Ferric presets. Edit and run 'make presets' to regenerate plugins/Ferric/Presets.hpp (DPF programs, exported to LV2 presets.ttl/manifest.ttl and VST3/CLAP). Parameter order must match the Parameters enum in DistrhoPluginInfo.h (time, wow, age, mix, spring, repeats, bias, crinkle, lowend, boost, head, mode); program 0 must equal 'defaults'. head: 0 Fixed, 1 Multi, 2 Single. mode: 0 A, 1 B, 2 C. Presets are house settings from the published manual's control descriptions; no artist settings are published for this pedal.",
-  "parameters": ["time", "wow", "age", "mix", "spring", "repeats", "bias", "crinkle", "lowend", "boost", "head", "mode"],
-  "integers": ["head", "mode"],
+  "parameters": [
+    "time",
+    "wow",
+    "age",
+    "mix",
+    "spring",
+    "repeats",
+    "bias",
+    "crinkle",
+    "lowend",
+    "boost",
+    "head",
+    "mode",
+    "sos_clear"
+  ],
+  "integers": [
+    "head",
+    "mode",
+    "sos_clear"
+  ],
   "ranges": {
-    "time":    [0.0, 10.0],
-    "wow":     [0.0, 10.0],
-    "age":     [0.0, 10.0],
-    "mix":     [0.0, 10.0],
-    "spring":  [0.0, 10.0],
-    "repeats": [0.0, 10.0],
-    "bias":    [0.0, 10.0],
-    "crinkle": [0.0, 10.0],
-    "lowend":  [0.0, 10.0],
-    "boost":   [0.0, 10.0],
-    "head":    [0.0, 2.0],
-    "mode":    [0.0, 2.0]
+    "time": [
+      0.0,
+      10.0
+    ],
+    "wow": [
+      0.0,
+      10.0
+    ],
+    "age": [
+      0.0,
+      10.0
+    ],
+    "mix": [
+      0.0,
+      10.0
+    ],
+    "spring": [
+      0.0,
+      10.0
+    ],
+    "repeats": [
+      0.0,
+      10.0
+    ],
+    "bias": [
+      0.0,
+      10.0
+    ],
+    "crinkle": [
+      0.0,
+      10.0
+    ],
+    "lowend": [
+      0.0,
+      10.0
+    ],
+    "boost": [
+      0.0,
+      10.0
+    ],
+    "head": [
+      0.0,
+      2.0
+    ],
+    "mode": [
+      0.0,
+      2.0
+    ],
+    "sos_clear": [
+      0.0,
+      1.0
+    ]
   },
   "defaults": {
     "time": 5.0,
@@ -28,52 +86,179 @@
     "lowend": 5.0,
     "boost": 5.0,
     "head": 0.0,
-    "mode": 0.0
+    "mode": 0.0,
+    "sos_clear": 0.0
   },
   "presets": [
     {
       "name": "Factory - fresh tape, fixed head 1",
-      "values": { "time": 5.0, "wow": 0.0, "age": 0.0, "mix": 5.0, "spring": 0.0, "repeats": 3.0, "bias": 5.0, "crinkle": 5.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 0.0 },
+      "values": {
+        "time": 5.0,
+        "wow": 0.0,
+        "age": 0.0,
+        "mix": 5.0,
+        "spring": 0.0,
+        "repeats": 3.0,
+        "bias": 5.0,
+        "crinkle": 5.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 0.0,
+        "sos_clear": 0.0
+      },
       "source": "defaults"
     },
     {
       "name": "Slapback - short fixed head, few repeats",
-      "values": { "time": 2.0, "wow": 1.0, "age": 2.0, "mix": 4.0, "spring": 0.0, "repeats": 2.0, "bias": 4.0, "crinkle": 3.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 0.0 },
+      "values": {
+        "time": 2.0,
+        "wow": 1.0,
+        "age": 2.0,
+        "mix": 4.0,
+        "spring": 0.0,
+        "repeats": 2.0,
+        "bias": 4.0,
+        "crinkle": 3.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 0.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: Fixed Head 1, short delay"
     },
     {
       "name": "Dotted eighth - fixed head 2",
-      "values": { "time": 5.0, "wow": 2.0, "age": 3.0, "mix": 5.0, "spring": 0.0, "repeats": 4.0, "bias": 5.0, "crinkle": 4.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 1.0 },
+      "values": {
+        "time": 5.0,
+        "wow": 2.0,
+        "age": 3.0,
+        "mix": 5.0,
+        "spring": 0.0,
+        "repeats": 4.0,
+        "bias": 5.0,
+        "crinkle": 4.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 1.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: Fixed Head 2, dotted 1/8 tap tempo"
     },
     {
       "name": "Tape ballad - long fixed head 3",
-      "values": { "time": 6.5, "wow": 4.5, "age": 6.0, "mix": 5.5, "spring": 0.0, "repeats": 5.0, "bias": 6.0, "crinkle": 5.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 2.0 },
+      "values": {
+        "time": 6.5,
+        "wow": 4.5,
+        "age": 6.0,
+        "mix": 5.5,
+        "spring": 0.0,
+        "repeats": 5.0,
+        "bias": 6.0,
+        "crinkle": 5.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 2.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: Fixed Head 3, long delay; worn-tape age and wow"
     },
     {
       "name": "Multi rhythm - heads 1 and 2",
-      "values": { "time": 5.0, "wow": 3.0, "age": 4.0, "mix": 5.0, "spring": 0.0, "repeats": 4.0, "bias": 5.0, "crinkle": 4.0, "lowend": 5.0, "boost": 5.0, "head": 1.0, "mode": 0.0 },
+      "values": {
+        "time": 5.0,
+        "wow": 3.0,
+        "age": 4.0,
+        "mix": 5.0,
+        "spring": 0.0,
+        "repeats": 4.0,
+        "bias": 5.0,
+        "crinkle": 4.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 1.0,
+        "mode": 0.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: Multi Head A selects heads 1 and 2"
     },
     {
       "name": "Worn machine - single head, heavy wow",
-      "values": { "time": 5.0, "wow": 9.0, "age": 9.0, "mix": 5.0, "spring": 0.0, "repeats": 4.0, "bias": 7.0, "crinkle": 9.0, "lowend": 6.0, "boost": 5.0, "head": 2.0, "mode": 1.0 },
+      "values": {
+        "time": 5.0,
+        "wow": 9.0,
+        "age": 9.0,
+        "mix": 5.0,
+        "spring": 0.0,
+        "repeats": 4.0,
+        "bias": 7.0,
+        "crinkle": 9.0,
+        "lowend": 6.0,
+        "boost": 5.0,
+        "head": 2.0,
+        "mode": 1.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: wow fully clockwise is a machine in need of service; tape age darkens the repeats"
     },
     {
       "name": "Spring wash - long repeats into the tank",
-      "values": { "time": 7.5, "wow": 3.0, "age": 4.0, "mix": 7.0, "spring": 7.0, "repeats": 6.0, "bias": 5.0, "crinkle": 4.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 2.0 },
+      "values": {
+        "time": 7.5,
+        "wow": 3.0,
+        "age": 4.0,
+        "mix": 7.0,
+        "spring": 7.0,
+        "repeats": 6.0,
+        "bias": 5.0,
+        "crinkle": 4.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 2.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: Spring controls the level of the integrated spring reverb"
     },
     {
       "name": "Infinite - repeats at saturation",
-      "values": { "time": 5.0, "wow": 2.0, "age": 3.0, "mix": 6.0, "spring": 0.0, "repeats": 10.0, "bias": 5.0, "crinkle": 3.0, "lowend": 5.0, "boost": 5.0, "head": 0.0, "mode": 1.0 },
+      "values": {
+        "time": 5.0,
+        "wow": 2.0,
+        "age": 3.0,
+        "mix": 6.0,
+        "spring": 0.0,
+        "repeats": 10.0,
+        "bias": 5.0,
+        "crinkle": 3.0,
+        "lowend": 5.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 1.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: REPEATS goes from one repeat to saturated oscillation"
     },
     {
       "name": "Bright under-bias - extra high end",
-      "values": { "time": 3.0, "wow": 0.5, "age": 0.0, "mix": 4.5, "spring": 0.0, "repeats": 3.0, "bias": 1.5, "crinkle": 2.0, "lowend": 3.0, "boost": 5.0, "head": 0.0, "mode": 0.0 },
+      "values": {
+        "time": 3.0,
+        "wow": 0.5,
+        "age": 0.0,
+        "mix": 4.5,
+        "spring": 0.0,
+        "repeats": 3.0,
+        "bias": 1.5,
+        "crinkle": 2.0,
+        "lowend": 3.0,
+        "boost": 5.0,
+        "head": 0.0,
+        "mode": 0.0,
+        "sos_clear": 0.0
+      },
       "source": "manual: under-biased tape has extra high frequency response; low bias is the cleanest"
     }
   ]

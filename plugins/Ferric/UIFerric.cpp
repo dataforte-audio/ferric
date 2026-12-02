@@ -81,6 +81,11 @@ protected:
             return false;
 
         if (!ev.press) {
+            if (fButton >= 0) {
+                setValue(fButton, 0.0f, true);
+                fButton = -1;
+                return true;
+            }
             if (fDragging >= 0) {
                 editParameter(fDragging, false);
                 fDragging = -1;
@@ -113,6 +118,12 @@ protected:
             const int cur = static_cast<int>(fState.value[c->param] + 0.5f);
             const int next = (cur + 1) % n;
             setValue(c->param, static_cast<float>(c->min + next), true);
+            return true;
+        }
+
+        if (c->kind == fe_art::kButton) {
+            fButton = c->param;
+            setValue(c->param, 1.0f, true);
             return true;
         }
 
@@ -151,6 +162,7 @@ private:
     float fDefaults[fe_art::P_COUNT];
     double fScale = 1.0, fOffX = 0.0, fOffY = 0.0;
     int fDragging = -1;
+    int fButton = -1;
     double fDragY = 0.0;
     double fDragValue = 0.0;
     int fLastClickParam = -1;
@@ -197,7 +209,7 @@ private:
         value = std::max(static_cast<float>(c->min), std::min(static_cast<float>(c->max), value));
         if (c->kind == fe_art::kSelector)
             value = c->min + std::round(value - c->min);
-        else if (c->kind == fe_art::kFootswitch)
+        else if (c->kind == fe_art::kFootswitch || c->kind == fe_art::kButton)
             value = value > 0.5f ? 1.0f : 0.0f;
         if (gesture)
             editParameter(param, true);
