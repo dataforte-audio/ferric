@@ -22,6 +22,7 @@ typedef enum
   BOOST,
   HEAD,
   MODE,
+  SOS_LEN,
   SOS_CLEAR,
   EFFECTS_OUTPUT_L,
   EFFECTS_OUTPUT_R,

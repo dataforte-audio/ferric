@@ -18,6 +18,7 @@
 #include "Presets.hpp"
 
 #include <algorithm>
+#include <chrono>
 
 START_NAMESPACE_DISTRHO
 
@@ -121,6 +122,24 @@ protected:
             return true;
         }
 
+        if (c->kind == fe_art::kTap) {
+            const auto now = std::chrono::steady_clock::now();
+            if (!fTapArmed) {
+                fTapTime = now;
+                fTapArmed = true;
+            } else {
+                const double dt = std::chrono::duration<double>(now - fTapTime).count();
+                if (dt >= 0.2) {
+                    setValue(kParamSosLen,
+                             static_cast<float>(std::max(0.5, std::min(20.0, dt))), true);
+                    fTapArmed = false;
+                } else {
+                    fTapTime = now;
+                }
+            }
+            return true;
+        }
+
         if (c->kind == fe_art::kButton) {
             fButton = c->param;
             setValue(c->param, 1.0f, true);
@@ -163,6 +182,8 @@ private:
     double fScale = 1.0, fOffX = 0.0, fOffY = 0.0;
     int fDragging = -1;
     int fButton = -1;
+    bool fTapArmed = false;
+    std::chrono::steady_clock::time_point fTapTime;
     double fDragY = 0.0;
     double fDragValue = 0.0;
     int fLastClickParam = -1;
@@ -206,10 +227,17 @@ private:
     void setValue(const int param, float value, const bool gesture)
     {
         const fe_art::Control* c = control(param);
-        value = std::max(static_cast<float>(c->min), std::min(static_cast<float>(c->max), value));
-        if (c->kind == fe_art::kSelector)
+        if (c == nullptr) {
+            // SOS LENGTH has no faceplate control (it is set by TAP or the host)
+            if (param != kParamSosLen)
+                return;
+            value = std::max(0.5f, std::min(20.0f, value));
+        } else {
+            value = std::max(static_cast<float>(c->min), std::min(static_cast<float>(c->max), value));
+        }
+        if (c != nullptr && c->kind == fe_art::kSelector)
             value = c->min + std::round(value - c->min);
-        else if (c->kind == fe_art::kFootswitch || c->kind == fe_art::kButton)
+        else if (c != nullptr && (c->kind == fe_art::kFootswitch || c->kind == fe_art::kButton))
             value = value > 0.5f ? 1.0f : 0.0f;
         if (gesture)
             editParameter(param, true);

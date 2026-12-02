@@ -5,7 +5,7 @@
 	"compile_options": "-lang cpp -fpga-mem-th 4 -ct 1 -es 1 -mcd 16 -mdd 1024 -mdy 33 -single -ftz 0",
 	"library_list": ["/usr/share/faust/stdfaust.lib","/usr/share/faust/signals.lib","/usr/share/faust/noises.lib","/usr/share/faust/filters.lib","/usr/share/faust/maths.lib","/usr/share/faust/platform.lib","/usr/share/faust/basics.lib","/usr/share/faust/oscillators.lib","/usr/share/faust/delays.lib"],
 	"include_pathnames": ["/usr/share/faust","/usr/local/share/faust","/usr/share/faust","src","/home/tst/Work/Dataforte/stom-pi/ferric/src"],
-	"size": 20986756,
+	"size": 20986768,
 	"inputs": 2,
 	"outputs": 2,
 	"meta": [ 
@@ -107,7 +107,7 @@
 				{
 					"type": "hslider",
 					"label": "boost",
-					"varname": "fHslider9",
+					"varname": "fHslider10",
 					"shortname": "boost",
 					"address": "/Ferric/boost",
 					"meta": [
@@ -149,7 +149,7 @@
 				{
 					"type": "hslider",
 					"label": "lowend",
-					"varname": "fHslider6",
+					"varname": "fHslider7",
 					"shortname": "lowend",
 					"address": "/Ferric/lowend",
 					"meta": [
@@ -163,7 +163,7 @@
 				{
 					"type": "hslider",
 					"label": "mix",
-					"varname": "fHslider8",
+					"varname": "fHslider9",
 					"shortname": "mix",
 					"address": "/Ferric/mix",
 					"meta": [
@@ -218,8 +218,22 @@
 				},
 				{
 					"type": "hslider",
+					"label": "sos_len",
+					"varname": "fHslider6",
+					"shortname": "sos_len",
+					"address": "/Ferric/sos_len",
+					"meta": [
+						{ "name": "SOS LENGTH" }
+					],
+					"init": 10,
+					"min": 0.5,
+					"max": 20,
+					"step": 0.01
+				},
+				{
+					"type": "hslider",
 					"label": "spring",
-					"varname": "fHslider7",
+					"varname": "fHslider8",
 					"shortname": "spring",
 					"address": "/Ferric/spring",
 					"meta": [

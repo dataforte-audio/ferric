@@ -117,6 +117,11 @@ protected:
             p.ranges.max = 2.0f;
             setEnum(p, { "A", "B", "C" });
             break;
+        case kParamSosLen:
+            p.name = "SOS LENGTH"; p.symbol = "sos_len";
+            p.ranges.min = 0.5f;
+            p.ranges.max = 20.0f;
+            break;
         case kParamSosClear:
             p.hints |= kParameterIsInteger;
             p.name = "SOS CLEAR"; p.symbol = "sos_clear";

@@ -13,6 +13,7 @@
     "boost",
     "head",
     "mode",
+    "sos_len",
     "sos_clear"
   ],
   "integers": [
@@ -72,6 +73,10 @@
     "sos_clear": [
       0.0,
       1.0
+    ],
+    "sos_len": [
+      0.5,
+      20.0
     ]
   },
   "defaults": {
@@ -87,7 +92,8 @@
     "boost": 5.0,
     "head": 0.0,
     "mode": 0.0,
-    "sos_clear": 0.0
+    "sos_clear": 0.0,
+    "sos_len": 10.0
   },
   "presets": [
     {
@@ -105,6 +111,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 0.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "defaults"
@@ -124,6 +131,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 0.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: Fixed Head 1, short delay"
@@ -143,6 +151,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 1.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: Fixed Head 2, dotted 1/8 tap tempo"
@@ -162,6 +171,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 2.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: Fixed Head 3, long delay; worn-tape age and wow"
@@ -181,6 +191,7 @@
         "boost": 5.0,
         "head": 1.0,
         "mode": 0.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: Multi Head A selects heads 1 and 2"
@@ -200,6 +211,7 @@
         "boost": 5.0,
         "head": 2.0,
         "mode": 1.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: wow fully clockwise is a machine in need of service; tape age darkens the repeats"
@@ -219,6 +231,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 2.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: Spring controls the level of the integrated spring reverb"
@@ -238,6 +251,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 1.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: REPEATS goes from one repeat to saturated oscillation"
@@ -257,6 +271,7 @@
         "boost": 5.0,
         "head": 0.0,
         "mode": 0.0,
+        "sos_len": 10.0,
         "sos_clear": 0.0
       },
       "source": "manual: under-biased tape has extra high frequency response; low bias is the cleanest"

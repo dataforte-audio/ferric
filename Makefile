@@ -129,16 +129,16 @@ test: ttl
 
 # Drives the real UI under Xvfb with XTest: host->UI values, knob drags,
 # wheel, double-click reset, lever clicks, footswitch and resizing.
-# Ports: in_l 0, in_r 1, out_l 2, out_r 3, time 4 ... mode 15, sos_clear 16, lv2_enabled 17.
+# Ports: in_l 0, in_r 1, out_l 2, out_r 3, time 4 ... mode 15, sos_len 16, sos_clear 17, lv2_enabled 18.
 UI_SHOTS ?= build/ui-shots
 test-ui: ttl
 	mkdir -p build $(UI_SHOTS)
 	$(CC) -O2 -o build/ui_test tests/ui_test.c -ldl -lm -lX11 -lXtst
 	xvfb-run -a -s "-screen 0 1400x1400x24" build/ui_test \
 	  $(CURDIR)/$(BUNDLE)/$(PLUG)_ui.so http://dataforte.net/plugins/$(PLUG) \
-	  $(CURDIR)/$(BUNDLE)/ 320x560 portmap:lv2_enabled=17 \
+	  $(CURDIR)/$(BUNDLE)/ 320x560 portmap:lv2_enabled=18 \
 	  size:320x560 shot:$(UI_SHOTS)/default.png \
-	  set:4=5 set:5=0 set:6=0 set:7=5 set:8=0 set:9=3 set:10=5 set:11=5 set:12=5 set:13=5 set:14=0 set:15=0 set:16=0 set:17=0 shot:$(UI_SHOTS)/host-values.png \
+	  set:4=5 set:5=0 set:6=0 set:7=5 set:8=0 set:9=3 set:10=5 set:11=5 set:12=5 set:13=5 set:14=0 set:15=0 set:16=10 set:17=0 set:18=0 shot:$(UI_SHOTS)/host-values.png \
 	  drag:70,205,-50 expect:4\>7 \
 	  wheel:160,205,5 expect:5=1 \
 	  drag:160,205,60 expect:5\<1 dclick:160,205 expect:5=0 \
@@ -148,18 +148,18 @@ test-ui: ttl
 	  click:235,122.5 expect:15=1 \
 	  click:235,122.5 expect:15=2 \
 	  click:235,122.5 expect:15=0 \
-	  click:160,490 expect:17=1 \
+	  click:160,490 expect:18=1 \
 	  resize:640x1120 size:640x1120 shot:$(UI_SHOTS)/640x1120.png \
 	  drag:70,305,40 expect:7\<5 \
 	  resize:480x300 shot:$(UI_SHOTS)/letterbox.png \
-	  click:160,490 expect:17=0 \
+	  click:160,490 expect:18=0 \
 	  program:0,1 shot:$(UI_SHOTS)/preset.png
 
 # CLAP: load through the factory, activate, process, list parameters
 test-clap: ttl
 	mkdir -p build
 	$(CC) -O2 -std=c11 -Idpf/distrho/src -o build/clap_check tests/clap_check.c -ldl -lm
-	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 14
+	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 15
 
 test-all: test test-clap test-ui test-modgui
 
@@ -170,15 +170,15 @@ cpu: ttl
 # Renders the modgui in headless Chrome at the default values and checks
 # every control against the cairo artwork (needs google-chrome + PIL).
 test-modgui: build/render_modgui modgui
-	build/render_modgui --preview build/modgui-ref.png 1.6 5.0 0 0 5.0 0 3.0 5.0 5.0 5.0 5.0 0 0 0 0 > /dev/null
+	build/render_modgui --preview build/modgui-ref.png 1.6 5.0 0 0 5.0 0 3.0 5.0 5.0 5.0 5.0 0 0 10 0 0 > /dev/null
 	python3 tests/modgui_check.py modgui build build/modgui-ref.png \
 	  time=5.0:0:10 wow=0:0:10 age=0:0:10 mix=5.0:0:10 spring=0:0:10 repeats=3.0:0:10 \
-	  bias=5.0:0:10 crinkle=5.0:0:10 lowend=5.0:0:10 boost=5.0:0:10 head=0:0:2 mode=0:0:2 sos_clear=0:0:1 led=on
+	  bias=5.0:0:10 crinkle=5.0:0:10 lowend=5.0:0:10 boost=5.0:0:10 head=0:0:2 mode=0:0:2 sos_len=10:0.5:20 sos_clear=0:0:1 led=on
 	# a second render at head 2 / mode 1 checks the lever film frames
-	build/render_modgui --preview build/modgui-ref2.png 1.6 5.0 0 0 5.0 0 3.0 5.0 5.0 5.0 5.0 2 1 0 0 > /dev/null
+	build/render_modgui --preview build/modgui-ref2.png 1.6 5.0 0 0 5.0 0 3.0 5.0 5.0 5.0 5.0 2 1 10 0 0 > /dev/null
 	python3 tests/modgui_check.py modgui build build/modgui-ref2.png \
 	  time=5.0:0:10 wow=0:0:10 age=0:0:10 mix=5.0:0:10 spring=0:0:10 repeats=3.0:0:10 \
-	  bias=5.0:0:10 crinkle=5.0:0:10 lowend=5.0:0:10 boost=5.0:0:10 head=2:0:2 mode=1:0:2 sos_clear=0:0:1 led=on
+	  bias=5.0:0:10 crinkle=5.0:0:10 lowend=5.0:0:10 boost=5.0:0:10 head=2:0:2 mode=1:0:2 sos_len=10:0.5:20 sos_clear=0:0:1 led=on
 
 clean:
 	$(MAKE) -C plugins/Ferric clean

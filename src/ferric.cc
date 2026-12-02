@@ -120,19 +120,22 @@ private:
 	FAUSTFLOAT fHslider5;
 	FAUSTFLOAT	*fHslider5_;
 	double fRec22[2];
+	FAUSTFLOAT fHslider6;
+	FAUSTFLOAT	*fHslider6_;
+	double fRec23[2];
 	double fRec12[3];
 	double fRec11[2];
 	double fVec5[2];
-	double fRec25[2];
+	double fRec26[2];
 	double fVec6[524288];
 	int iConst31;
-	double fRec24[3];
-	double fRec23[2];
+	double fRec25[3];
+	double fRec24[2];
 	double fVec7[2];
-	double fRec28[2];
+	double fRec29[2];
 	double fVec8[524288];
-	double fRec27[3];
-	double fRec26[2];
+	double fRec28[3];
+	double fRec27[2];
 	double fVec9[2];
 	double fConst32;
 	double fConst33;
@@ -150,27 +153,27 @@ private:
 	double fConst42;
 	double fRec8[2];
 	double fVec11[2];
-	double fRec31[2];
-	double fRec30[3];
+	double fRec32[2];
+	double fRec31[3];
 	double fVec12[2];
-	double fRec29[2];
+	double fRec30[2];
 	double fVec13[2];
 	double fConst43;
 	double fConst44;
 	double fConst45;
-	double fRec32[2];
-	double fVec14[2];
 	double fRec33[2];
-	FAUSTFLOAT fHslider6;
-	FAUSTFLOAT	*fHslider6_;
+	double fVec14[2];
 	double fRec34[2];
+	FAUSTFLOAT fHslider7;
+	FAUSTFLOAT	*fHslider7_;
+	double fRec35[2];
 	double fConst46;
 	double fConst47;
 	double fConst48;
 	double fVec15[2];
 	double fConst49;
 	double fConst50;
-	double fRec35[2];
+	double fRec36[2];
 	double fVec16[2];
 	double fConst51;
 	double fConst52;
@@ -221,8 +224,8 @@ private:
 	double fConst91;
 	double fConst92;
 	double fConst93;
-	double fRec36[2];
 	double fRec37[2];
+	double fRec38[2];
 	double fVec21[1024];
 	double fConst94;
 	int iConst95;
@@ -231,15 +234,15 @@ private:
 	double fConst98;
 	int iConst99;
 	double fConst100;
-	FAUSTFLOAT fHslider7;
-	FAUSTFLOAT	*fHslider7_;
-	double fRec38[2];
 	FAUSTFLOAT fHslider8;
 	FAUSTFLOAT	*fHslider8_;
 	double fRec39[2];
 	FAUSTFLOAT fHslider9;
 	FAUSTFLOAT	*fHslider9_;
 	double fRec40[2];
+	FAUSTFLOAT fHslider10;
+	FAUSTFLOAT	*fHslider10_;
+	double fRec41[2];
 
 	void connect(uint32_t port,void* data);
 	void clear_state_f();
@@ -296,48 +299,49 @@ inline void Dsp::clear_state_f()
 	for (int l18 = 0; l18 < 2; l18 = l18 + 1) fRec20[l18] = 0.0;
 	for (int l19 = 0; l19 < 2; l19 = l19 + 1) fRec21[l19] = 0.0;
 	for (int l20 = 0; l20 < 2; l20 = l20 + 1) fRec22[l20] = 0.0;
-	for (int l21 = 0; l21 < 3; l21 = l21 + 1) fRec12[l21] = 0.0;
-	for (int l22 = 0; l22 < 2; l22 = l22 + 1) fRec11[l22] = 0.0;
-	for (int l23 = 0; l23 < 2; l23 = l23 + 1) fVec5[l23] = 0.0;
-	for (int l24 = 0; l24 < 2; l24 = l24 + 1) fRec25[l24] = 0.0;
-	for (int l25 = 0; l25 < 524288; l25 = l25 + 1) fVec6[l25] = 0.0;
-	for (int l26 = 0; l26 < 3; l26 = l26 + 1) fRec24[l26] = 0.0;
-	for (int l27 = 0; l27 < 2; l27 = l27 + 1) fRec23[l27] = 0.0;
-	for (int l28 = 0; l28 < 2; l28 = l28 + 1) fVec7[l28] = 0.0;
-	for (int l29 = 0; l29 < 2; l29 = l29 + 1) fRec28[l29] = 0.0;
-	for (int l30 = 0; l30 < 524288; l30 = l30 + 1) fVec8[l30] = 0.0;
-	for (int l31 = 0; l31 < 3; l31 = l31 + 1) fRec27[l31] = 0.0;
-	for (int l32 = 0; l32 < 2; l32 = l32 + 1) fRec26[l32] = 0.0;
-	for (int l33 = 0; l33 < 2; l33 = l33 + 1) fVec9[l33] = 0.0;
-	for (int l34 = 0; l34 < 2; l34 = l34 + 1) fRec10[l34] = 0.0;
-	for (int l35 = 0; l35 < 3; l35 = l35 + 1) fRec9[l35] = 0.0;
-	for (int l36 = 0; l36 < 2; l36 = l36 + 1) fVec10[l36] = 0.0;
-	for (int l37 = 0; l37 < 2; l37 = l37 + 1) fRec8[l37] = 0.0;
-	for (int l38 = 0; l38 < 2; l38 = l38 + 1) fVec11[l38] = 0.0;
-	for (int l39 = 0; l39 < 2; l39 = l39 + 1) fRec31[l39] = 0.0;
-	for (int l40 = 0; l40 < 3; l40 = l40 + 1) fRec30[l40] = 0.0;
-	for (int l41 = 0; l41 < 2; l41 = l41 + 1) fVec12[l41] = 0.0;
-	for (int l42 = 0; l42 < 2; l42 = l42 + 1) fRec29[l42] = 0.0;
-	for (int l43 = 0; l43 < 2; l43 = l43 + 1) fVec13[l43] = 0.0;
-	for (int l44 = 0; l44 < 2; l44 = l44 + 1) fRec32[l44] = 0.0;
-	for (int l45 = 0; l45 < 2; l45 = l45 + 1) fVec14[l45] = 0.0;
-	for (int l46 = 0; l46 < 2; l46 = l46 + 1) fRec33[l46] = 0.0;
+	for (int l21 = 0; l21 < 2; l21 = l21 + 1) fRec23[l21] = 0.0;
+	for (int l22 = 0; l22 < 3; l22 = l22 + 1) fRec12[l22] = 0.0;
+	for (int l23 = 0; l23 < 2; l23 = l23 + 1) fRec11[l23] = 0.0;
+	for (int l24 = 0; l24 < 2; l24 = l24 + 1) fVec5[l24] = 0.0;
+	for (int l25 = 0; l25 < 2; l25 = l25 + 1) fRec26[l25] = 0.0;
+	for (int l26 = 0; l26 < 524288; l26 = l26 + 1) fVec6[l26] = 0.0;
+	for (int l27 = 0; l27 < 3; l27 = l27 + 1) fRec25[l27] = 0.0;
+	for (int l28 = 0; l28 < 2; l28 = l28 + 1) fRec24[l28] = 0.0;
+	for (int l29 = 0; l29 < 2; l29 = l29 + 1) fVec7[l29] = 0.0;
+	for (int l30 = 0; l30 < 2; l30 = l30 + 1) fRec29[l30] = 0.0;
+	for (int l31 = 0; l31 < 524288; l31 = l31 + 1) fVec8[l31] = 0.0;
+	for (int l32 = 0; l32 < 3; l32 = l32 + 1) fRec28[l32] = 0.0;
+	for (int l33 = 0; l33 < 2; l33 = l33 + 1) fRec27[l33] = 0.0;
+	for (int l34 = 0; l34 < 2; l34 = l34 + 1) fVec9[l34] = 0.0;
+	for (int l35 = 0; l35 < 2; l35 = l35 + 1) fRec10[l35] = 0.0;
+	for (int l36 = 0; l36 < 3; l36 = l36 + 1) fRec9[l36] = 0.0;
+	for (int l37 = 0; l37 < 2; l37 = l37 + 1) fVec10[l37] = 0.0;
+	for (int l38 = 0; l38 < 2; l38 = l38 + 1) fRec8[l38] = 0.0;
+	for (int l39 = 0; l39 < 2; l39 = l39 + 1) fVec11[l39] = 0.0;
+	for (int l40 = 0; l40 < 2; l40 = l40 + 1) fRec32[l40] = 0.0;
+	for (int l41 = 0; l41 < 3; l41 = l41 + 1) fRec31[l41] = 0.0;
+	for (int l42 = 0; l42 < 2; l42 = l42 + 1) fVec12[l42] = 0.0;
+	for (int l43 = 0; l43 < 2; l43 = l43 + 1) fRec30[l43] = 0.0;
+	for (int l44 = 0; l44 < 2; l44 = l44 + 1) fVec13[l44] = 0.0;
+	for (int l45 = 0; l45 < 2; l45 = l45 + 1) fRec33[l45] = 0.0;
+	for (int l46 = 0; l46 < 2; l46 = l46 + 1) fVec14[l46] = 0.0;
 	for (int l47 = 0; l47 < 2; l47 = l47 + 1) fRec34[l47] = 0.0;
-	for (int l48 = 0; l48 < 2; l48 = l48 + 1) fVec15[l48] = 0.0;
-	for (int l49 = 0; l49 < 2; l49 = l49 + 1) fRec35[l49] = 0.0;
-	for (int l50 = 0; l50 < 2; l50 = l50 + 1) fVec16[l50] = 0.0;
-	for (int l51 = 0; l51 < 2; l51 = l51 + 1) fRec1[l51] = 0.0;
-	for (int l52 = 0; l52 < 256; l52 = l52 + 1) fRec0[l52] = 0.0;
-	for (int l53 = 0; l53 < 256; l53 = l53 + 1) fVec17[l53] = 0.0;
-	for (int l54 = 0; l54 < 512; l54 = l54 + 1) fVec18[l54] = 0.0;
-	for (int l55 = 0; l55 < 512; l55 = l55 + 1) fVec19[l55] = 0.0;
-	for (int l56 = 0; l56 < 1024; l56 = l56 + 1) fVec20[l56] = 0.0;
-	for (int l57 = 0; l57 < 2; l57 = l57 + 1) fRec36[l57] = 0.0;
+	for (int l48 = 0; l48 < 2; l48 = l48 + 1) fRec35[l48] = 0.0;
+	for (int l49 = 0; l49 < 2; l49 = l49 + 1) fVec15[l49] = 0.0;
+	for (int l50 = 0; l50 < 2; l50 = l50 + 1) fRec36[l50] = 0.0;
+	for (int l51 = 0; l51 < 2; l51 = l51 + 1) fVec16[l51] = 0.0;
+	for (int l52 = 0; l52 < 2; l52 = l52 + 1) fRec1[l52] = 0.0;
+	for (int l53 = 0; l53 < 256; l53 = l53 + 1) fRec0[l53] = 0.0;
+	for (int l54 = 0; l54 < 256; l54 = l54 + 1) fVec17[l54] = 0.0;
+	for (int l55 = 0; l55 < 512; l55 = l55 + 1) fVec18[l55] = 0.0;
+	for (int l56 = 0; l56 < 512; l56 = l56 + 1) fVec19[l56] = 0.0;
+	for (int l57 = 0; l57 < 1024; l57 = l57 + 1) fVec20[l57] = 0.0;
 	for (int l58 = 0; l58 < 2; l58 = l58 + 1) fRec37[l58] = 0.0;
-	for (int l59 = 0; l59 < 1024; l59 = l59 + 1) fVec21[l59] = 0.0;
-	for (int l60 = 0; l60 < 2; l60 = l60 + 1) fRec38[l60] = 0.0;
+	for (int l59 = 0; l59 < 2; l59 = l59 + 1) fRec38[l59] = 0.0;
+	for (int l60 = 0; l60 < 1024; l60 = l60 + 1) fVec21[l60] = 0.0;
 	for (int l61 = 0; l61 < 2; l61 = l61 + 1) fRec39[l61] = 0.0;
 	for (int l62 = 0; l62 < 2; l62 = l62 + 1) fRec40[l62] = 0.0;
+	for (int l63 = 0; l63 < 2; l63 = l63 + 1) fRec41[l63] = 0.0;
 }
 
 void Dsp::clear_state_f_static(PluginLV2 *p)
@@ -477,6 +481,7 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 #define fHslider7 (*fHslider7_)
 #define fHslider8 (*fHslider8_)
 #define fHslider9 (*fHslider9_)
+#define fHslider10 (*fHslider10_)
 	double fSlow0 = 0.0010000000000000009 * static_cast<double>(fHslider0);
 	double fSlow1 = 0.0010000000000000009 * static_cast<double>(fHslider1);
 	int iSlow2 = static_cast<int>(static_cast<double>(fEntry0) + 0.5);
@@ -494,12 +499,13 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 	double fSlow14 = 0.0010000000000000009 * static_cast<double>(fHslider5);
 	int iSlow15 = iSlow4 == 1;
 	double fSlow16 = ((iSlow13) ? 0.5 : ((iSlow15) ? 0.667 : 0.333));
-	double fSlow17 = ((iSlow11) ? ((iSlow15) ? 1.0 : 0.0) : ((iSlow12) ? 1.0 : 0.0));
-	double fSlow18 = ((iSlow11) ? ((iSlow5) ? 1.0 : 0.0) : 0.0);
-	double fSlow19 = 0.0010000000000000009 * static_cast<double>(fHslider6);
+	double fSlow17 = 0.0010000000000000009 * static_cast<double>(fHslider6);
+	double fSlow18 = ((iSlow11) ? ((iSlow15) ? 1.0 : 0.0) : ((iSlow12) ? 1.0 : 0.0));
+	double fSlow19 = ((iSlow11) ? ((iSlow5) ? 1.0 : 0.0) : 0.0);
 	double fSlow20 = 0.0010000000000000009 * static_cast<double>(fHslider7);
 	double fSlow21 = 0.0010000000000000009 * static_cast<double>(fHslider8);
 	double fSlow22 = 0.0010000000000000009 * static_cast<double>(fHslider9);
+	double fSlow23 = 0.0010000000000000009 * static_cast<double>(fHslider10);
 	for (int i0 = 0; i0 < count; i0 = i0 + 1) {
 		iVec0[0] = 1;
 		iRec3[0] = 1103515245 * iRec3[1] + 12345;
@@ -545,35 +551,36 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		double fTemp22 = 0.1 * fRec22[0];
 		double fTemp23 = ((iSlow13) ? 0.025 * std::pow(30.8, fTemp22) : 0.05 * std::pow(3e+01, fTemp22));
 		double fTemp24 = std::pow(5.0, fTemp22);
-		double fTemp25 = std::max<double>(1.0, fConst0 * ((iSlow3) ? ((iSlow5) ? ((fRec22[0] < 5.0) ? 1e+01 : 2e+01) : fTemp23) : ((iSlow11) ? 0.05 * fTemp24 : ((iSlow12) ? 0.24 * fSlow16 * fTemp24 : fTemp23))) * fTemp21);
+		fRec23[0] = fSlow17 + 0.999 * fRec23[1];
+		double fTemp25 = std::max<double>(1.0, fConst0 * ((iSlow3) ? ((iSlow5) ? std::min<double>(fRec23[0], ((fRec22[0] < 5.0) ? 1e+01 : 2e+01)) : fTemp23) : ((iSlow11) ? 0.05 * fTemp24 : ((iSlow12) ? 0.24 * fSlow16 * fTemp24 : fTemp23))) * fTemp21);
 		int iTemp26 = static_cast<int>(fTemp25);
 		double fTemp27 = std::floor(fTemp25);
 		fRec12[0] = fVec3[(IOTA0 - std::min<int>(iConst25, std::max<int>(0, iTemp26))) & 4194303] * (fTemp27 + (1.0 - fTemp25)) + (fTemp25 - fTemp27) * fVec3[(IOTA0 - std::min<int>(iConst25, std::max<int>(0, iTemp26 + 1))) & 4194303] - (fRec12[2] * fTemp11 + 2.0 * fRec12[1] * fTemp10) / fTemp9;
 		fRec11[0] = (fRec12[2] + fRec12[0] + 2.0 * fRec12[1]) / fTemp9;
 		double fTemp28 = fRec11[0] + 0.5 * fSlow6 * fTemp6;
 		double fTemp29 = 0.5 * fTemp6;
-		double fTemp30 = fTemp29 + 1.02 * fTemp13 * fRec23[1];
+		double fTemp30 = fTemp29 + 1.02 * fTemp13 * fRec24[1];
 		fVec5[0] = fTemp30;
-		fRec25[0] = -(fConst24 * (fConst23 * fRec25[1] - fConst22 * (fTemp30 - fVec5[1])));
-		double fTemp31 = tanh(fRec25[0] * fTemp12) / fTemp12;
+		fRec26[0] = -(fConst24 * (fConst23 * fRec26[1] - fConst22 * (fTemp30 - fVec5[1])));
+		double fTemp31 = tanh(fRec26[0] * fTemp12) / fTemp12;
 		fVec6[IOTA0 & 524287] = fTemp31;
 		double fTemp32 = std::max<double>(1.0, fConst0 * fTemp21 * ((iSlow11) ? 0.15000000000000002 * fTemp24 : ((iSlow12) ? 0.24 * fTemp24 : 0.0)));
 		int iTemp33 = static_cast<int>(fTemp32);
 		double fTemp34 = std::floor(fTemp32);
-		fRec24[0] = fVec6[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp33))) & 524287] * (fTemp34 + (1.0 - fTemp32)) + (fTemp32 - fTemp34) * fVec6[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp33 + 1))) & 524287] - (fTemp11 * fRec24[2] + 2.0 * fTemp10 * fRec24[1]) / fTemp9;
-		fRec23[0] = (fRec24[2] + fRec24[0] + 2.0 * fRec24[1]) / fTemp9;
-		double fTemp35 = fSlow17 * fRec23[0];
-		double fTemp36 = fTemp29 + 1.02 * fTemp13 * fRec26[1];
+		fRec25[0] = fVec6[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp33))) & 524287] * (fTemp34 + (1.0 - fTemp32)) + (fTemp32 - fTemp34) * fVec6[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp33 + 1))) & 524287] - (fTemp11 * fRec25[2] + 2.0 * fTemp10 * fRec25[1]) / fTemp9;
+		fRec24[0] = (fRec25[2] + fRec25[0] + 2.0 * fRec25[1]) / fTemp9;
+		double fTemp35 = fSlow18 * fRec24[0];
+		double fTemp36 = fTemp29 + 1.02 * fTemp13 * fRec27[1];
 		fVec7[0] = fTemp36;
-		fRec28[0] = -(fConst24 * (fConst23 * fRec28[1] - fConst22 * (fTemp36 - fVec7[1])));
-		double fTemp37 = tanh(fRec28[0] * fTemp12) / fTemp12;
+		fRec29[0] = -(fConst24 * (fConst23 * fRec29[1] - fConst22 * (fTemp36 - fVec7[1])));
+		double fTemp37 = tanh(fRec29[0] * fTemp12) / fTemp12;
 		fVec8[IOTA0 & 524287] = fTemp37;
 		double fTemp38 = std::max<double>(1.0, fConst0 * fTemp21 * ((iSlow11) ? 0.30000000000000004 * fTemp24 : 0.0));
 		int iTemp39 = static_cast<int>(fTemp38);
 		double fTemp40 = std::floor(fTemp38);
-		fRec27[0] = fVec8[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp39))) & 524287] * (fTemp40 + (1.0 - fTemp38)) + (fTemp38 - fTemp40) * fVec8[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp39 + 1))) & 524287] - (fTemp11 * fRec27[2] + 2.0 * fTemp10 * fRec27[1]) / fTemp9;
-		fRec26[0] = (fRec27[2] + fRec27[0] + 2.0 * fRec27[1]) / fTemp9;
-		double fTemp41 = fSlow18 * fRec26[0];
+		fRec28[0] = fVec8[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp39))) & 524287] * (fTemp40 + (1.0 - fTemp38)) + (fTemp38 - fTemp40) * fVec8[(IOTA0 - std::min<int>(iConst31, std::max<int>(0, iTemp39 + 1))) & 524287] - (fTemp11 * fRec28[2] + 2.0 * fTemp10 * fRec28[1]) / fTemp9;
+		fRec27[0] = (fRec28[2] + fRec28[0] + 2.0 * fRec28[1]) / fTemp9;
+		double fTemp41 = fSlow19 * fRec27[0];
 		double fTemp42 = 1.0 - 0.03 * fRec13[0];
 		double fTemp43 = fTemp42 * (fTemp41 + fTemp35 + 0.72 * fTemp28);
 		fVec9[0] = fTemp43;
@@ -582,29 +589,29 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		double fTemp44 = fTemp3 + fConst37 * fRec9[0] + fConst36 * fRec9[2];
 		fVec10[0] = fTemp44;
 		fRec8[0] = -(fConst42 * (fConst41 * fRec8[1] - fConst39 * (fTemp44 - fVec10[1])));
-		double fTemp45 = fConst13 * fRec30[1];
+		double fTemp45 = fConst13 * fRec31[1];
 		double fTemp46 = fTemp42 * (fTemp28 + 0.72 * fTemp35 + fTemp41);
 		fVec11[0] = fTemp46;
-		fRec31[0] = -(fConst34 * (fConst33 * fRec31[1] - (fTemp46 + fVec11[1])));
-		fRec30[0] = fRec31[0] - fConst20 * (fConst18 * fRec30[2] + fTemp45);
-		double fTemp47 = fTemp45 + fConst37 * fRec30[0] + fConst36 * fRec30[2];
+		fRec32[0] = -(fConst34 * (fConst33 * fRec32[1] - (fTemp46 + fVec11[1])));
+		fRec31[0] = fRec32[0] - fConst20 * (fConst18 * fRec31[2] + fTemp45);
+		double fTemp47 = fTemp45 + fConst37 * fRec31[0] + fConst36 * fRec31[2];
 		fVec12[0] = fTemp47;
-		fRec29[0] = -(fConst42 * (fConst41 * fRec29[1] - fConst39 * (fTemp47 - fVec12[1])));
+		fRec30[0] = -(fConst42 * (fConst41 * fRec30[1] - fConst39 * (fTemp47 - fVec12[1])));
 		double fTemp48 = std::pow(1e+01, 0.05 * (3.0 - 0.8 * fRec13[0])) + -1.0;
 		double fTemp49 = fRec8[0] * fTemp48;
 		double fTemp50 = fConst20 * fTemp44;
 		double fTemp51 = fTemp50 + fTemp49;
 		fVec13[0] = fTemp51;
-		fRec32[0] = -(fConst45 * (fConst44 * fRec32[1] - (fTemp51 + fVec13[1])));
-		double fTemp52 = fConst20 * fTemp47 + fRec29[0] * fTemp48;
+		fRec33[0] = -(fConst45 * (fConst44 * fRec33[1] - (fTemp51 + fVec13[1])));
+		double fTemp52 = fConst20 * fTemp47 + fRec30[0] * fTemp48;
 		fVec14[0] = fTemp52;
-		fRec33[0] = -(fConst45 * (fConst44 * fRec33[1] - (fTemp52 + fVec14[1])));
-		fRec34[0] = fSlow19 + 0.999 * fRec34[1];
-		double fTemp53 = std::pow(1e+01, 0.06000000000000001 * (fRec34[0] + -5.0)) + -1.0;
+		fRec34[0] = -(fConst45 * (fConst44 * fRec34[1] - (fTemp52 + fVec14[1])));
+		fRec35[0] = fSlow20 + 0.999 * fRec35[1];
+		double fTemp53 = std::pow(1e+01, 0.06000000000000001 * (fRec35[0] + -5.0)) + -1.0;
 		double fTemp54 = fRec4[0] * fTemp0 * static_cast<double>((4.656612875245797e-10 * fTemp0) > 0.9993);
 		fVec15[0] = fTemp54;
-		fRec35[0] = fConst50 * (fConst49 * (fTemp54 - fVec15[1]) - fConst48 * fRec35[1]);
-		double fTemp55 = fRec35[0] + 0.5 * (fConst20 * (fTemp47 + fTemp44) + fTemp53 * (fRec33[0] + fRec32[0]) + fTemp48 * (fRec29[0] + fRec8[0]) + 2.0 * fTemp2) * (1.0 - 0.05500000000000001 * fRec4[0] * std::max<double>(0.0, 1.3333333333333333 * (fRec2[0] + -0.25)));
+		fRec36[0] = fConst50 * (fConst49 * (fTemp54 - fVec15[1]) - fConst48 * fRec36[1]);
+		double fTemp55 = fRec36[0] + 0.5 * (fConst20 * (fTemp47 + fTemp44) + fTemp53 * (fRec34[0] + fRec33[0]) + fTemp48 * (fRec30[0] + fRec8[0]) + 2.0 * fTemp2) * (1.0 - 0.05500000000000001 * fRec4[0] * std::max<double>(0.0, 1.3333333333333333 * (fRec2[0] + -0.25)));
 		fVec16[0] = fTemp55;
 		fRec1[0] = -(fConst53 * (fConst52 * fRec1[1] - fConst51 * (fTemp55 - fVec16[1])));
 		fRec0[IOTA0 & 255] = -(fConst56 * (fConst55 * fRec0[(IOTA0 - 1) & 255] - (fRec1[0] + fRec1[1])));
@@ -622,19 +629,19 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		fVec20[IOTA0 & 1023] = fTemp63;
 		double fTemp64 = fConst91 * fVec20[(IOTA0 - iConst90) & 1023] + fConst89 * fVec20[(IOTA0 - iConst87) & 1023];
 		double fTemp65 = 0.4 * fTemp63;
-		fRec36[0] = -(fConst93 * fRec36[1]);
 		fRec37[0] = -(fConst93 * fRec37[1]);
+		fRec38[0] = -(fConst93 * fRec38[1]);
 		double fTemp66 = fTemp64 - fTemp65;
 		fVec21[IOTA0 & 1023] = fTemp66;
-		fRec38[0] = fSlow20 + 0.999 * fRec38[1];
-		double fTemp67 = 0.04050000000000001 * fRec38[0] * (fConst100 * fVec21[(IOTA0 - iConst99) & 1023] + fConst98 * fVec21[(IOTA0 - iConst96) & 1023] + 0.72 * fRec37[0] + 0.68 * fRec36[0] - 0.35 * (fTemp65 - fTemp64));
 		fRec39[0] = fSlow21 + 0.999 * fRec39[1];
-		double fTemp68 = mydsp_faustpower3_f(0.1 * fRec39[0]);
-		double fTemp69 = 1.0 - fTemp68;
+		double fTemp67 = 0.04050000000000001 * fRec39[0] * (fConst100 * fVec21[(IOTA0 - iConst99) & 1023] + fConst98 * fVec21[(IOTA0 - iConst96) & 1023] + 0.72 * fRec38[0] + 0.68 * fRec37[0] - 0.35 * (fTemp65 - fTemp64));
 		fRec40[0] = fSlow22 + 0.999 * fRec40[1];
-		double fTemp70 = std::pow(1e+01, 0.030000000000000006 * (fRec40[0] + -5.0));
-		output0[i0] = static_cast<FAUSTFLOAT>(fTemp70 * (fTemp5 * fTemp69 + fTemp68 * (fTemp52 + fRec33[0] * fTemp53 + fTemp2 + fTemp67)));
-		output1[i0] = static_cast<FAUSTFLOAT>(fTemp70 * (fTemp4 * fTemp69 + fTemp68 * (fRec32[0] * fTemp53 + fTemp49 + fTemp2 + fTemp50 + fTemp67)));
+		double fTemp68 = mydsp_faustpower3_f(0.1 * fRec40[0]);
+		double fTemp69 = 1.0 - fTemp68;
+		fRec41[0] = fSlow23 + 0.999 * fRec41[1];
+		double fTemp70 = std::pow(1e+01, 0.030000000000000006 * (fRec41[0] + -5.0));
+		output0[i0] = static_cast<FAUSTFLOAT>(fTemp70 * (fTemp5 * fTemp69 + fTemp68 * (fTemp52 + fRec34[0] * fTemp53 + fTemp2 + fTemp67)));
+		output1[i0] = static_cast<FAUSTFLOAT>(fTemp70 * (fTemp4 * fTemp69 + fTemp68 * (fRec33[0] * fTemp53 + fTemp49 + fTemp2 + fTemp50 + fTemp67)));
 		iVec0[1] = iVec0[0];
 		iRec3[1] = iRec3[0];
 		fVec1[1] = fVec1[0];
@@ -654,19 +661,20 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		fRec20[1] = fRec20[0];
 		fRec21[1] = fRec21[0];
 		fRec22[1] = fRec22[0];
+		fRec23[1] = fRec23[0];
 		fRec12[2] = fRec12[1];
 		fRec12[1] = fRec12[0];
 		fRec11[1] = fRec11[0];
 		fVec5[1] = fVec5[0];
-		fRec25[1] = fRec25[0];
-		fRec24[2] = fRec24[1];
-		fRec24[1] = fRec24[0];
-		fRec23[1] = fRec23[0];
-		fVec7[1] = fVec7[0];
-		fRec28[1] = fRec28[0];
-		fRec27[2] = fRec27[1];
-		fRec27[1] = fRec27[0];
 		fRec26[1] = fRec26[0];
+		fRec25[2] = fRec25[1];
+		fRec25[1] = fRec25[0];
+		fRec24[1] = fRec24[0];
+		fVec7[1] = fVec7[0];
+		fRec29[1] = fRec29[0];
+		fRec28[2] = fRec28[1];
+		fRec28[1] = fRec28[0];
+		fRec27[1] = fRec27[0];
 		fVec9[1] = fVec9[0];
 		fRec10[1] = fRec10[0];
 		fRec9[2] = fRec9[1];
@@ -674,25 +682,25 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		fVec10[1] = fVec10[0];
 		fRec8[1] = fRec8[0];
 		fVec11[1] = fVec11[0];
-		fRec31[1] = fRec31[0];
-		fRec30[2] = fRec30[1];
-		fRec30[1] = fRec30[0];
-		fVec12[1] = fVec12[0];
-		fRec29[1] = fRec29[0];
-		fVec13[1] = fVec13[0];
 		fRec32[1] = fRec32[0];
-		fVec14[1] = fVec14[0];
+		fRec31[2] = fRec31[1];
+		fRec31[1] = fRec31[0];
+		fVec12[1] = fVec12[0];
+		fRec30[1] = fRec30[0];
+		fVec13[1] = fVec13[0];
 		fRec33[1] = fRec33[0];
+		fVec14[1] = fVec14[0];
 		fRec34[1] = fRec34[0];
-		fVec15[1] = fVec15[0];
 		fRec35[1] = fRec35[0];
+		fVec15[1] = fVec15[0];
+		fRec36[1] = fRec36[0];
 		fVec16[1] = fVec16[0];
 		fRec1[1] = fRec1[0];
-		fRec36[1] = fRec36[0];
 		fRec37[1] = fRec37[0];
 		fRec38[1] = fRec38[0];
 		fRec39[1] = fRec39[0];
 		fRec40[1] = fRec40[0];
+		fRec41[1] = fRec41[0];
 	}
 #undef fHslider0
 #undef fHslider1
@@ -707,6 +715,7 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 #undef fHslider7
 #undef fHslider8
 #undef fHslider9
+#undef fHslider10
 }
 
 void __rt_func Dsp::compute_static(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input1, FAUSTFLOAT *output0, FAUSTFLOAT *output1, PluginLV2 *p)
@@ -726,22 +735,25 @@ void Dsp::connect(uint32_t port,void* data)
 		fHslider2_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
 		break;
 	case BOOST: 
-		fHslider9_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
+		fHslider10_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
 		break;
 	case CRINKLE: 
 		fHslider0_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
 		break;
 	case LOWEND: 
-		fHslider6_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
+		fHslider7_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
 		break;
 	case MIX: 
-		fHslider8_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
+		fHslider9_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
 		break;
 	case REPEATS: 
 		fHslider3_ = (float*)data; // , 3.0, 0.0, 1e+01, 0.001 
 		break;
+	case SOS_LEN: 
+		fHslider6_ = (float*)data; // , 1e+01, 0.5, 2e+01, 0.01 
+		break;
 	case SPRING: 
-		fHslider7_ = (float*)data; // , 0.0, 0.0, 1e+01, 0.001 
+		fHslider8_ = (float*)data; // , 0.0, 0.0, 1e+01, 0.001 
 		break;
 	case TIME: 
 		fHslider5_ = (float*)data; // , 5.0, 0.0, 1e+01, 0.001 
@@ -791,6 +803,7 @@ typedef enum
    MODE, 
    REPEATS, 
    SOS_CLEAR, 
+   SOS_LEN, 
    SPRING, 
    TIME, 
    WOW, 

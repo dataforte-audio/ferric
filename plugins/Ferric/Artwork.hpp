@@ -41,7 +41,7 @@ constexpr RGB kRustDark    { 0.376, 0.137, 0.059 };
 constexpr RGB kEtchLight   { 0.988, 0.965, 0.906 };
 
 // ---- control layout --------------------------------------------------
-enum Kind { kKnob, kSelector, kFootswitch, kButton };
+enum Kind { kKnob, kSelector, kFootswitch, kButton, kTap };
 
 struct Control {
     int    param;      // DPF parameter index
@@ -56,7 +56,7 @@ struct Control {
 // parameter indices (mirrors DistrhoPluginInfo.h)
 enum { P_TIME, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
        P_BIAS, P_CRINKLE, P_LOWEND, P_BOOST, P_HEAD, P_MODE,
-       P_SOS_CLEAR, P_BYPASS, P_COUNT };
+       P_SOS_LEN, P_SOS_CLEAR, P_BYPASS, P_COUNT };
 
 // All centres and film boxes are multiples of 1.25 design units, so the
 // modgui's CSS pixels (design * 0.8) land on whole pixels.
@@ -83,6 +83,7 @@ constexpr Control kControls[] = {
     { P_BOOST,   kKnob,       X_SMALL[3], Y_SMALL, R_SMALL, 0, 10, "BOOST", "boost" },
     { P_HEAD,    kSelector,   X_SEL[0],   Y_SEL,   R_SEL,   0, 2,  "TAPE HEAD", "head" },
     { P_MODE,    kSelector,   X_SEL[1],   Y_SEL,   R_SEL,   0, 2,  "MODE", "mode" },
+    { -1,          kTap,      70.0,       490.0,   16.0,    0, 1,  "TAP", "tap" },
     { P_SOS_CLEAR, kButton,   250.0,      490.0,   16.0,    0, 1,  "CLEAR", "sos_clear" },
     { P_BYPASS,  kFootswitch, FOOT_X,     FOOT_Y,  R_FOOT,  0, 1,  "ON", "bypass" },
 };
@@ -90,7 +91,7 @@ constexpr int kNumControls = sizeof(kControls) / sizeof(kControls[0]);
 
 struct State {
     float value[P_COUNT] = { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f,
-                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f };
 };
 
 // ---- helpers ---------------------------------------------------------
@@ -503,6 +504,8 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
         footswitch(cr, FOOT_X, FOOT_Y);
         text(cr, "ON", LED_X, LED_Y + 17, 7.5, kEtchLight, kCenter, true,
              "DejaVu Sans", 0.0, 24.0);
+        text(cr, "TAP", 70.0, 514.0, 7.0, kEtchLight, kCenter, true,
+             "DejaVu Sans", 0.0, 24.0);
         text(cr, "CLEAR", 250.0, 514.0, 7.0, kEtchLight, kCenter, true,
              "DejaVu Sans", 0.0, 34.0);
     }
@@ -524,8 +527,11 @@ inline void draw(cairo_t* cr, const State& s, unsigned layers = kLayerAll)
     }
     if (layers & kLayerLed)
         led(cr, LED_X, LED_Y, s.value[P_BYPASS] < 0.5f);
-    if (layers & kLayerButtons)
-        button(cr, 250.0, 490.0, 16.0, s.value[P_SOS_CLEAR] > 0.5f);
+    if (layers & kLayerButtons) {
+        for (const Control& c : kControls)
+            if (c.kind == kButton || c.kind == kTap)
+                button(cr, c.x, c.y, c.r, c.kind == kButton && s.value[c.param] > 0.5f);
+    }
 }
 
 } // namespace fe_art

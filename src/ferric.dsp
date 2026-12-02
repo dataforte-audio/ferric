@@ -47,6 +47,9 @@ boost   = hslider("boost[name:BOOST/CUT]", 5.0, 0.0, 10.0, 0.001) : si.smooth(0.
 head = nentry("head[name:TAPE HEAD]", 0, 0, 2, 1);
 // 0 A, 1 B, 2 C
 mode = nentry("mode[name:MODE]", 0, 0, 2, 1);
+// splice length for Single C, set by tapping TAP twice (the interval
+// between the taps), or directly by the host
+sos_len = hslider("sos_len[name:SOS LENGTH]", 10.0, 0.5, 20.0, 0.01) : si.smooth(0.999);
 // momentary erase button for Single C (sound-on-sound)
 sos_clear = nentry("sos_clear[name:SOS CLEAR]", 0, 0, 1, 1);
 
@@ -80,7 +83,11 @@ r_multi = ba.if(im == 0, 0.5, ba.if(im == 1, 0.667, 0.333));
 
 // Per-machine head delays (seconds, before wow/flutter).
 dA_norm = ba.if(ih == 0, d_fixed, ba.if(ih == 1, d_multi*r_multi, d_single));
-dA = ba.if(ih == 2, ba.if(im == 2, ba.if(time < 5.0, 10.0, 20.0), d_single), dA_norm);
+// Single C loop length: the tapped splice length, clamped to the tape
+// speed's maximum (10 s double speed / 20 s normal).
+dA = ba.if(ih == 2,
+       ba.if(im == 2, min(sos_len, ba.if(time < 5.0, 10.0, 20.0)), d_single),
+       dA_norm);
 dB = ba.if(ih == 0, d_fixed*3,  ba.if(ih == 1, d_multi, 0.0));
 dC = ba.if(ih == 0, d_fixed*6,  0.0);
 

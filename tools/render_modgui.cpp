@@ -85,7 +85,7 @@ static bool write_modgui_text(const std::string& dir)
         "<div class=\"mod-pedal fe-pedal\">\n"
         "    <div mod-role=\"drag-handle\" class=\"mod-drag-handle\"></div>\n";
     for (const Control& c : kControls) {
-        if (c.kind == kFootswitch || c.param == P_BYPASS) continue;
+        if (c.kind == kFootswitch || c.kind == kTap || c.param == P_BYPASS) continue;
         const char* kind = c.kind == kButton ? "fe-btn"
                          : (c.kind == kSelector ? "fe-sel"
                             : (c.r > 20.0 ? "fe-knob" : "fe-small"));
@@ -108,7 +108,7 @@ static bool write_modgui_text(const std::string& dir)
            " { position: absolute; cursor: pointer; z-index: 30; }\n";
 
     for (const Control& c : kControls) {
-        if (c.param == P_BYPASS || c.kind == kFootswitch) continue;
+        if (c.param == P_BYPASS || c.kind == kFootswitch || c.kind == kTap) continue;
         const bool large = (c.kind == kKnob && c.r > 20.0);
         const bool btn = (c.kind == kButton);
         const char* img = btn ? "sos.png"
