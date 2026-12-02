@@ -1,0 +1,31 @@
+<div class="mod-pedal fe-pedal">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="fe-knob fe-time" mod-role="input-control-port" mod-port-symbol="time" mod-widget="film"></div>
+    <div class="fe-knob fe-wow" mod-role="input-control-port" mod-port-symbol="wow" mod-widget="film"></div>
+    <div class="fe-knob fe-age" mod-role="input-control-port" mod-port-symbol="age" mod-widget="film"></div>
+    <div class="fe-knob fe-mix" mod-role="input-control-port" mod-port-symbol="mix" mod-widget="film"></div>
+    <div class="fe-knob fe-spring" mod-role="input-control-port" mod-port-symbol="spring" mod-widget="film"></div>
+    <div class="fe-knob fe-repeats" mod-role="input-control-port" mod-port-symbol="repeats" mod-widget="film"></div>
+    <div class="fe-small fe-bias" mod-role="input-control-port" mod-port-symbol="bias" mod-widget="film"></div>
+    <div class="fe-small fe-crinkle" mod-role="input-control-port" mod-port-symbol="crinkle" mod-widget="film"></div>
+    <div class="fe-small fe-lowend" mod-role="input-control-port" mod-port-symbol="lowend" mod-widget="film"></div>
+    <div class="fe-small fe-boost" mod-role="input-control-port" mod-port-symbol="boost" mod-widget="film"></div>
+    <div class="fe-sel fe-head" mod-role="input-control-port" mod-port-symbol="head" mod-widget="film"></div>
+    <div class="fe-sel fe-mode" mod-role="input-control-port" mod-port-symbol="mode" mod-widget="film"></div>
+    <div class="fe-led mod-light" mod-role="bypass-light"></div>
+    <div class="fe-foot mod-footswitch" mod-role="bypass"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>
