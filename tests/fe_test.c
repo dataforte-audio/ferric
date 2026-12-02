@@ -271,6 +271,30 @@ main(int argc, char **argv)
   test_timing(96000, 0, 0, 0.0, 0.050, "Fixed A at 96 kHz", 0.008);
   test_timing(192000, 2, 1, 10.0, 1.500, "Single B TIME 10 at 192 kHz", 0.020);
 
+  /* REPEATS must actually feed back: at 0 there is no second echo, at 8
+     there is. (Faust 2.85 silently dropped this control when the loop used
+     ~ 0.0 instead of ~ _, so this is the regression guard.) */
+  {
+    double e[2];
+    for (int k = 0; k < 2; ++k) {
+      defaults();
+      ctrl[0] = 0.0f; ctrl[5] = k ? 8.0f : 0.0f;
+      LV2_Handle h = open_plugin(48000);
+      warm(h, 48000, 1.5);
+      double sr2;
+      float *buf = impulse_response(h, 48000, 0.3, &sr2);
+      double pk;
+      peak_time(buf, 48000, 0.095, 0.105, &pk);
+      e[k] = pk;
+      free(buf);
+      close_plugin(h);
+    }
+    char msg[160];
+    snprintf(msg, sizeof msg, "REPEATS feedback: no repeat %.1f dB, 8 repeats %.1f dB",
+             db(e[0]), db(e[1]));
+    check(e[0] < 0.005 && e[1] > 0.01, msg);
+  }
+
   /* Single C: sound-on-sound loop. TIME left of noon is a 10 s loop; an
      impulse written at t=0 comes back when the read head wraps at 10 s. */
   {

@@ -109,7 +109,7 @@ make test-all
 ```
 
 - `test` — raw LV2 harness: echo timing for every head/mode, bypass
-  exactness, the mix law, tape-age darkening, 44.1–192 kHz, odd block
+  exactness, the mix law, REPEATS feedback, tape-age darkening, 44.1–192 kHz, odd block
   sizes, idle hiss, and the Single C 10 s SOS repeat.
 - `test-clap` — load, activate, process, parameters, GUI extension.
 - `test-ui` — real UI under Xvfb/XTest: host values, drags, wheel,
