@@ -350,7 +350,7 @@ inline void Dsp::init(uint32_t sample_rate)
 	fConst18 = (fConst17 - fConst16) / fConst12 + 1.0;
 	fConst19 = (fConst17 + fConst16) / fConst12 + 1.0;
 	fConst20 = 1.0 / fConst19;
-	fConst21 = 62831.853071795864 / fConst0;
+	fConst21 = 56548.66776461628 / fConst0;
 	fConst22 = std::tan(78.53981633974483 / fConst0);
 	fConst23 = 1.0 / fConst22;
 	fConst24 = 1.0 - fConst23;
@@ -484,7 +484,7 @@ void always_inline Dsp::compute(int count, FAUSTFLOAT *input0, FAUSTFLOAT *input
 		fRec6[0] = -(fConst11 * (fConst10 * fRec6[1] - (fRec7[0] + fRec7[1])));
 		double fTemp2 = fRec6[0] * (8.999999999999999e-05 * fRec5[0] + 0.0005);
 		double fTemp3 = fConst13 * fRec9[1];
-		double fTemp4 = std::tan(fConst21 * std::pow(0.1, 0.1 * fRec5[0]));
+		double fTemp4 = std::tan(fConst21 * std::pow(0.1111111111111111, 0.1 * fRec5[0]));
 		double fTemp5 = 1.0 / fTemp4;
 		double fTemp6 = (fTemp5 + 1.414213562373095) / fTemp4 + 1.0;
 		double fTemp7 = 1.0 - 1.0 / mydsp_faustpower2_f(fTemp4);

@@ -117,8 +117,10 @@ drive    = 0.85 + 1.25*bn;                  // record amplifier drive
 bias_hf  = 3.0 - 8.0*bn;                    // dB at 3 kHz, record EQ
 wet_trim = 1.0 - 0.30*bn;                   // over-bias loses level
 
-// Tape age: bandwidth from a fresh 20 kHz tape down to a worn ~2 kHz.
-f_age = 20000*pow(2000/20000, age/10);
+// Tape age: bandwidth from a fresh 18 kHz tape down to a worn 2 kHz.
+// The 11-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz progression is very close
+// to an exponential with these endpoints, which is what we use here.
+f_age = 18000*pow(2000/18000, age/10);
 
 // Low End Contour: +/-6 dB low shelf at 120 Hz, flat at noon.
 low_db = (lowend - 5.0)/5.0*6.0;

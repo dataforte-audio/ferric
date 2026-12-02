@@ -36,7 +36,7 @@ and a JACK standalone app.
 |---|---|---|
 | TIME | 0–10 | Delay time; changes tape speed in Fixed/Multi and record-head position in Single |
 | WOW & FLUTTER | 0–10 | Slow wow, fast flutter and a filtered noise drift |
-| TAPE AGE | 0–10 | Playback bandwidth from a fresh 20 kHz tape to a worn ~2 kHz |
+| TAPE AGE | 0–10 | Playback bandwidth from a fresh 18 kHz tape to a worn 2 kHz |
 | MIX | 0–10 | Dry → wet; the law puts 50/50 at 3 o'clock (pot 8) |
 | REPEATS | 0–10 | One repeat → saturated oscillation |
 | SPRING | 0–10 | Spring reverb level |
@@ -132,6 +132,8 @@ Documented honestly; the pedal's DSP is proprietary and was not copied.
 - Wow/flutter rates and depths, the crinkle behaviour, the bias law, the
   head-bump shape and the spring tank are original models; the manual
   describes their character, not their numbers.
+- TAPE AGE uses an exponential 18 kHz → 2 kHz curve fitted to the pedal's
+  eleven-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz progression.
 - The mix law is cubic in the pot to place 50/50 at 3 o'clock; the
   original's analogue mix network is not traced.
 - The input is a clean stereo buffer (no JFET preamp colouring); the
