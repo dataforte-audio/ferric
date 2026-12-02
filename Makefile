@@ -51,7 +51,7 @@ DSP2CC  ?= /home/tst/Fun/guitarix/trunk/tools/dsp2cc
 
 TTL_GEN := dpf/utils/lv2_ttl_generator
 
-.PHONY: screenshot all plugin ttl dsp brand presets modgui install install-all test test-clap test-ui test-modgui test-all clean distclean
+.PHONY: screenshot all plugin ttl dsp brand presets modgui install install-all test test-clap test-ui test-modgui test-all cpu clean distclean
 
 all: ttl
 
@@ -162,6 +162,10 @@ test-clap: ttl
 	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 13
 
 test-all: test test-clap test-ui test-modgui
+
+cpu: ttl
+	$(CC) -O2 -o build/fe_cpu tests/fe_cpu.c -ldl -lm
+	build/fe_cpu $(CURDIR)/$(BUNDLE)/$(PLUG)_dsp.so
 
 # Renders the modgui in headless Chrome at the default values and checks
 # every control against the cairo artwork (needs google-chrome + PIL).

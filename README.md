@@ -26,6 +26,9 @@ and a JACK standalone app.
 - A dispersive spring reverb, an analogue-style dry/wet mix (50/50 at
   3 o'clock) and a ±3 dB output boost/cut.
 - Stereo in / stereo out; a little width in multi-head mode.
+- **CPU:** about 0.3 % of one x86-64 core at 48 kHz in 256-sample blocks
+  (`make cpu`); a Pi 4 is roughly an order of magnitude slower, so still
+  a few percent.
 
 ## Controls
 
