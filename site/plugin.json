@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "schema_version": 1,
+  "id": "ferric",
+  "name": "Ferric",
+  "tagline": "Three tape machines, three heads each, and a spring tank",
+  "categories": [
+    "delay"
+  ],
+  "tags": [
+    "tape-echo",
+    "spring-reverb",
+    "sos",
+    "delay"
+  ],
+  "features": [
+    "Fixed, Multi and Single head machines, each with A/B/C modes",
+    "Fractional-delay head with wow, flutter, crinkle and tape age",
+    "Sound-on-sound loop: record always on, CLEAR erases as it passes",
+    "Spring reverb, cubic mix law and a ±3 dB boost"
+  ],
+  "based_on": {
+    "circuit": "El Capistan v2 (control set and delay ranges)",
+    "maker": "Strymon",
+    "note": "An original physical model: no firmware, code or preset data from the original is used."
+  },
+  "status": "stable",
+  "hero": "images/hero.png",
+  "hero_alt": "Ferric at its default settings",
+  "gallery": [],
+  "demos": [],
+  "presets_file": "presets.json",
+  "attribution": [
+    {
+      "name": "DPF",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/DISTRHO/DPF"
+    },
+    {
+      "name": "Faust",
+      "license": "GPL-2.0-or-later",
+      "url": "https://faust.grame.fr"
+    }
+  ],
+  "links": {}
+}

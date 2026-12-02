@@ -1,0 +1,107 @@
+[
+  {
+    "name": "Factory - fresh tape, fixed head 1",
+    "values": {},
+    "source": "defaults"
+  },
+  {
+    "name": "Slapback - short fixed head, few repeats",
+    "values": {
+      "time": 2,
+      "wow": 1,
+      "age": 2,
+      "mix": 4,
+      "repeats": 2,
+      "bias": 4,
+      "crinkle": 3
+    },
+    "source": "manual: Fixed Head 1, short delay"
+  },
+  {
+    "name": "Dotted eighth - fixed head 2",
+    "values": {
+      "wow": 2,
+      "age": 3,
+      "repeats": 4,
+      "crinkle": 4,
+      "mode": 1
+    },
+    "source": "manual: Fixed Head 2, dotted 1/8 tap tempo"
+  },
+  {
+    "name": "Tape ballad - long fixed head 3",
+    "values": {
+      "time": 6.5,
+      "wow": 4.5,
+      "age": 6,
+      "mix": 5.5,
+      "repeats": 5,
+      "bias": 6,
+      "mode": 2
+    },
+    "source": "manual: Fixed Head 3, long delay; worn-tape age and wow"
+  },
+  {
+    "name": "Multi rhythm - heads 1 and 2",
+    "values": {
+      "wow": 3,
+      "age": 4,
+      "repeats": 4,
+      "crinkle": 4,
+      "head": 1
+    },
+    "source": "manual: Multi Head A selects heads 1 and 2"
+  },
+  {
+    "name": "Worn machine - single head, heavy wow",
+    "values": {
+      "wow": 9,
+      "age": 9,
+      "repeats": 4,
+      "bias": 7,
+      "crinkle": 9,
+      "lowend": 6,
+      "head": 2,
+      "mode": 1
+    },
+    "source": "manual: wow fully clockwise is a machine in need of service; tape age darkens the repeats"
+  },
+  {
+    "name": "Spring wash - long repeats into the tank",
+    "values": {
+      "time": 7.5,
+      "wow": 3,
+      "age": 4,
+      "mix": 7,
+      "spring": 7,
+      "repeats": 6,
+      "crinkle": 4,
+      "mode": 2
+    },
+    "source": "manual: Spring controls the level of the integrated spring reverb"
+  },
+  {
+    "name": "Infinite - repeats at saturation",
+    "values": {
+      "wow": 2,
+      "age": 3,
+      "mix": 6,
+      "repeats": 10,
+      "crinkle": 3,
+      "mode": 1
+    },
+    "source": "manual: REPEATS goes from one repeat to saturated oscillation"
+  },
+  {
+    "name": "Bright under-bias - extra high end",
+    "values": {
+      "time": 3,
+      "wow": 0.5,
+      "mix": 4.5,
+      "bias": 1.5,
+      "crinkle": 2,
+      "lowend": 3
+    },
+    "source": "manual: under-biased tape has extra high frequency response; low bias is the cleanest"
+  }
+]
