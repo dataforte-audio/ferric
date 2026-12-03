@@ -56,7 +56,8 @@ struct Control {
 // parameter indices (mirrors DistrhoPluginInfo.h)
 enum { P_TIME, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
        P_BIAS, P_CRINKLE, P_LOWEND, P_BOOST, P_HEAD, P_MODE,
-       P_SOS_LEN, P_SOS_CLEAR, P_BYPASS, P_COUNT };
+       P_SOS_LEN, P_SOS_CLEAR, P_TRAILS, P_CLOCK_SYNC,
+       P_BYPASS, P_COUNT };
 
 // All centres and film boxes are multiples of 1.25 design units, so the
 // modgui's CSS pixels (design * 0.8) land on whole pixels.
@@ -91,7 +92,8 @@ constexpr int kNumControls = sizeof(kControls) / sizeof(kControls[0]);
 
 struct State {
     float value[P_COUNT] = { 5.0f, 0.0f, 0.0f, 5.0f, 0.0f, 3.0f,
-                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f };
+                             5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 10.0f, 0.0f,
+                             0.0f, 0.0f, 0.0f };
 };
 
 // ---- helpers ---------------------------------------------------------

@@ -39,12 +39,49 @@ struct _LV2_Descriptor {
   void *reserved;
 };
 
+/* Minimal LV2 atom layout.  The harness deliberately does not include
+   lv2.h (it declares its own descriptor above), so the two structs the
+   MIDI test writes are spelled out: 16-byte headers, 8-byte event pad. */
+typedef struct { uint32_t size, type; } TAtom;
+typedef struct { TAtom atom; uint32_t unit, pad; } TSeq;
+typedef struct { int64_t frames; TAtom body; } TEvent;
+
+static uint8_t evbuf[4096] __attribute__((aligned(8)));
+static uint32_t u_seq, u_midi, ev_used;
+
+static void
+midi_reset(void)
+{
+  if (!u_seq) {
+    u_seq = host_map(NULL, "http://lv2plug.in/ns/ext/atom#Sequence");
+    u_midi = host_map(NULL, "http://lv2plug.in/ns/ext/midi#MidiEvent");
+  }
+  TSeq *s = (TSeq *)evbuf;
+  s->atom.type = u_seq;
+  s->atom.size = sizeof(TSeq) - sizeof(TAtom);
+  s->unit = 0;
+  s->pad = 0;
+  ev_used = sizeof(TSeq);
+}
+
+static void
+midi_send(int64_t frame, const uint8_t *msg, uint32_t n)
+{
+  TEvent *e = (TEvent *)(evbuf + ev_used);
+  e->frames = frame;
+  e->body.size = n;
+  e->body.type = u_midi;
+  memcpy((uint8_t *)e + sizeof(TEvent), msg, n);
+  ev_used += sizeof(TEvent) + ((n + 7u) & ~7u);
+  ((TSeq *)evbuf)->atom.size = ev_used - sizeof(TAtom);
+}
+
 /* DPF port layout: stereo in/out, parameters, lv2:enabled */
-enum { P_IN_L = 0, P_IN_R = 1, P_OUT_L = 2, P_OUT_R = 3,
-       P_TIME = 4, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
+enum { P_IN_L = 0, P_IN_R = 1, P_OUT_L = 2, P_OUT_R = 3, P_EVENTS = 4,
+       P_TIME = 5, P_WOW, P_AGE, P_MIX, P_SPRING, P_REPEATS,
        P_BIAS, P_CRINKLE, P_LOWEND, P_BOOST, P_HEAD, P_MODE,
-       P_SOS_LEN, P_SOS_CLEAR, P_ENABLED };
-enum { NCTRL = 14 };
+       P_SOS_LEN, P_SOS_CLEAR, P_TRAILS, P_CLOCK_SYNC, P_ENABLED };
+enum { NCTRL = 16 };
 
 #define BLOCK 512
 
@@ -78,6 +115,8 @@ defaults(void)
   ctrl[10] = 0.0f;  /* head: fixed */
   ctrl[11] = 0.0f;  /* mode: A */
   ctrl[12] = 10.0f; /* SOS splice length (s) */
+  ctrl[14] = 0.0f;  /* trails: off */
+  ctrl[15] = 0.0f;  /* clock sync: off */
   ctrl[13] = 0.0f;  /* SOS clear */
 }
 
@@ -92,6 +131,7 @@ open_plugin(double sr)
     desc->connect_port(h, P_TIME + i, &ctrl[i]);
   enabled = 1.0f;
   desc->connect_port(h, P_ENABLED, &enabled);
+  desc->connect_port(h, P_EVENTS, evbuf);
   desc->connect_port(h, P_IN_L, inL);
   desc->connect_port(h, P_IN_R, inR);
   desc->connect_port(h, P_OUT_L, outL);
@@ -490,6 +530,109 @@ main(int argc, char **argv)
     snprintf(msg, sizeof(msg),
              "WOW & FLUTTER sidebands: off %.1f dB, max %.1f dB", sb[0], sb[1]);
     check(sb[1] > sb[0] + 20.0 && sb[1] > -30.0, msg);
+  }
+
+  /* MIDI: CC control, program change and tap tempo */
+  {
+    double sr2, pk, t;
+    float *buf;
+    char msg[192];
+
+    /* CC 20 = TIME, on Fixed A */
+    defaults();
+    LV2_Handle h = open_plugin(48000);
+    midi_reset();
+    midi_send(0, (const uint8_t[]){ 0xB0, 20, 127 }, 3);
+    desc->run(h, BLOCK);
+    midi_reset();
+    midi_send(0, (const uint8_t[]){ 0xB0, 20, 0 }, 3);
+    desc->run(h, BLOCK);
+    midi_reset();
+    buf = impulse_response(h, 48000.0, 0.30, &sr2);
+    t = peak_time(buf, 48000.0, 0.02, 0.20, &pk);
+    snprintf(msg, sizeof(msg), "MIDI CC 20 sets TIME 0: echo at %.1f ms (expected 50.0)",
+             t * 1000.0);
+    check(fabs(t - 0.050) <= 0.008, msg);
+    free(buf);
+    close_plugin(h);
+
+    /* program change: PC 1 = Slapback (TIME 2 on Fixed A -> 69 ms) */
+    defaults();
+    h = open_plugin(48000);
+    midi_reset();
+    midi_send(0, (const uint8_t[]){ 0xC0, 1 }, 2);
+    desc->run(h, BLOCK);
+    midi_reset();
+    buf = impulse_response(h, 48000.0, 0.30, &sr2);
+    t = peak_time(buf, 48000.0, 0.03, 0.20, &pk);
+    snprintf(msg, sizeof(msg), "MIDI program change: echo at %.1f ms (expected 69.0)",
+             t * 1000.0);
+    check(fabs(t - 0.069) <= 0.010, msg);
+    free(buf);
+    close_plugin(h);
+
+    /* tap tempo: two taps 0.5 s apart on Single B -> 500 ms */
+    defaults();
+    ctrl[10] = 2.0f;   /* Single */
+    ctrl[11] = 1.0f;   /* mode B */
+    h = open_plugin(48000);
+    midi_reset();
+    midi_send(0, (const uint8_t[]){ 0xB0, 93, 127 }, 3);
+    desc->run(h, BLOCK);
+    for (int n = 0; n < 48000 / 2; n += 480) {
+      memset(inL, 0, sizeof(inL));
+      memset(inR, 0, sizeof(inR));
+      midi_reset();
+      desc->run(h, 480);
+    }
+    midi_reset();
+    midi_send(0, (const uint8_t[]){ 0xB0, 93, 127 }, 3);
+    desc->run(h, BLOCK);
+    midi_reset();
+    buf = impulse_response(h, 48000.0, 1.00, &sr2);
+    t = peak_time(buf, 48000.0, 0.40, 0.65, &pk);
+    snprintf(msg, sizeof(msg), "MIDI tap tempo: echo at %.1f ms (expected 500.0)",
+             t * 1000.0);
+    check(fabs(t - 0.500) <= 0.020, msg);
+    free(buf);
+    close_plugin(h);
+  }
+
+  /* TRAILS: bypassing with trails on lets the repeats ring out */
+  {
+    double rms[2];
+    for (int k = 0; k < 2; ++k) {
+      defaults();
+      ctrl[0] = 0.0f;                 /* TIME 0: 50 ms */
+      ctrl[3] = 10.0f;                /* wet */
+      ctrl[5] = 8.0f;                 /* repeats */
+      ctrl[14] = k ? 1.0f : 0.0f;     /* trails */
+      LV2_Handle h = open_plugin(48000);
+      for (int n = 0; n < 19200; n += BLOCK) {
+        int b = 19200 - n > BLOCK ? BLOCK : 19200 - n;
+        for (int i = 0; i < b; ++i) inL[i] = inR[i] = 0.2f;
+        desc->run(h, (uint32_t)b);
+      }
+      enabled = 0.0f;                 /* bypass */
+      memset(inL, 0, sizeof(inL));
+      memset(inR, 0, sizeof(inR));
+      for (int n = 0; n < 960; n += 256)   /* settle the 10 ms fade */
+        desc->run(h, 256);
+      double acc = 0.0;
+      int cnt = 0;
+      for (int n = 0; n < 9600; n += BLOCK) {
+        memset(inL, 0, sizeof(inL));
+        memset(inR, 0, sizeof(inR));
+        desc->run(h, BLOCK);
+        for (int i = 0; i < BLOCK; ++i) { acc += outL[i] * outL[i]; ++cnt; }
+      }
+      rms[k] = sqrt(acc / (cnt ? cnt : 1));
+      close_plugin(h);
+    }
+    char msg[160];
+    snprintf(msg, sizeof(msg), "TRAILS ring out on bypass: off %.5f, on %.5f",
+             rms[0], rms[1]);
+    check(rms[1] > 0.005 && rms[0] < 1e-4, msg);
   }
 
   /* silence: with mix up and no input the output is only tape hiss */

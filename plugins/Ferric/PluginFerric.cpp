@@ -9,6 +9,7 @@
 #include "DistrhoPlugin.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <initializer_list>
 #include <vector>
@@ -37,12 +38,13 @@ public:
             fParams[i] = preset_data::kDefaults.value[i];
         fParams[kParamBypass] = 0.0f;
 
-        for (uint32_t i = 0; i < kParamBypass; ++i)
+        for (uint32_t i = 0; i < kParamDspCount; ++i)
             fDsp->connect_ports(i, &fParams[i], fDsp);
 
         fDsp->set_samplerate(static_cast<uint32_t>(getSampleRate()), fDsp);
         fDryL.resize(getBufferSize());
         fDryR.resize(getBufferSize());
+        fZero.resize(getBufferSize());
         fFadeStep = 1.0f / (0.010f * static_cast<float>(getSampleRate()));
     }
 
@@ -127,6 +129,16 @@ protected:
             p.name = "SOS CLEAR"; p.symbol = "sos_clear";
             p.ranges.max = 1.0f;
             break;
+        case kParamTrails:
+            p.hints |= kParameterIsInteger;
+            p.name = "TRAILS"; p.symbol = "trails";
+            p.ranges.max = 1.0f;
+            break;
+        case kParamClockSync:
+            p.hints |= kParameterIsInteger;
+            p.name = "CLOCK SYNC"; p.symbol = "clock_sync";
+            p.ranges.max = 1.0f;
+            break;
         case kParamBypass:
             p.initDesignation(kParameterDesignationBypass);
             break;
@@ -166,6 +178,9 @@ protected:
         if (fDsp->activate_plugin != nullptr)
             fDsp->activate_plugin(true, fDsp);
         fWet = fParams[kParamBypass] > 0.5f ? 0.0f : 1.0f;
+        fSeconds = 0.0;
+        fLastTap = -1.0;
+        fClockTicks = 0;
     }
 
     void deactivate() override
@@ -178,6 +193,7 @@ protected:
     {
         fDryL.resize(newBufferSize);
         fDryR.resize(newBufferSize);
+        fZero.resize(newBufferSize);
     }
 
     void sampleRateChanged(const double newSampleRate) override
@@ -186,9 +202,13 @@ protected:
         fFadeStep = 1.0f / (0.010f * static_cast<float>(newSampleRate));
     }
 
-    void run(const float** inputs, float** outputs, const uint32_t frames) override
+    void run(const float** inputs, float** outputs, const uint32_t frames,
+             const MidiEvent* midiEvents, const uint32_t midiEventCount) override
     {
         AVOIDDENORMALS();
+
+        for (uint32_t e = 0; e < midiEventCount; ++e)
+            handleMidiEvent(midiEvents[e]);
 
         const float* const inL = inputs[0];
         const float* const inR = inputs[1];
@@ -197,7 +217,30 @@ protected:
         if (frames == 0)
             return;
 
-        const float target = fParams[kParamBypass] > 0.5f ? 0.0f : 1.0f;
+        const double sr = getSampleRate() > 0.0 ? getSampleRate() : 48000.0;
+        const bool bypassed = fParams[kParamBypass] > 0.5f;
+        const bool trails   = fParams[kParamTrails] > 0.5f;
+
+        // Trails: feed silence so the transport keeps running and the
+        // repeats decay naturally, then add the untouched dry signal.
+        if (bypassed && trails)
+        {
+            if (fZero.size() < frames)
+                fZero.resize(frames);
+            std::memset(fZero.data(), 0, sizeof(float) * frames);
+            fDsp->stereo_audio(static_cast<int>(frames), fZero.data(), fZero.data(),
+                               outL, outR, fDsp);
+            for (uint32_t i = 0; i < frames; ++i)
+            {
+                outL[i] += inL[i];
+                outR[i] += inR[i];
+            }
+            fWet = 0.0f;
+            fSeconds += static_cast<double>(frames) / sr;
+            return;
+        }
+
+        const float target = bypassed ? 0.0f : 1.0f;
         const bool fading = fWet != target;
 
         if (fading || target == 0.0f)
@@ -209,6 +252,8 @@ protected:
         fDsp->stereo_audio(static_cast<int>(frames),
                            const_cast<float*>(inL), const_cast<float*>(inR),
                            outL, outR, fDsp);
+
+        fSeconds += static_cast<double>(frames) / sr;
 
         if (!fading && target == 1.0f)
             return;
@@ -230,11 +275,123 @@ protected:
     }
 
 private:
+    // ---- MIDI ----------------------------------------------------------
+    void handleMidiEvent(const MidiEvent& ev)
+    {
+        const uint8_t* const data = ev.size > MidiEvent::kDataSize ? ev.dataExt : ev.data;
+        if (data == nullptr || ev.size == 0 || data == nullptr)
+            return;
+
+        if (data[0] == 0xF8u)               // clock tick: 24 per beat
+        {
+            if (++fClockTicks >= 24)
+            {
+                fClockTicks = 0;
+                if (fParams[kParamClockSync] > 0.5f)
+                    tapTempo();
+            }
+            return;
+        }
+        if (data[0] >= 0xFAu && data[0] <= 0xFCu)   // start / continue / stop
+        {
+            fClockTicks = 0;
+            return;
+        }
+
+        const uint8_t status = data[0] & 0xF0u;
+        if (status == 0xB0u && ev.size >= 3)        // control change
+        {
+            handleCC(data[1], data[2]);
+            return;
+        }
+        if (status == 0xC0u && ev.size >= 2)        // program change
+        {
+            const uint32_t program = std::min<uint32_t>(data[1], preset_data::kCount - 1);
+            loadProgram(program);
+        }
+    }
+
+    void handleCC(const uint8_t number, const uint8_t value)
+    {
+        if (number == 93)                           // tap tempo
+        {
+            if (value >= 64)
+                tapTempo();
+            return;
+        }
+
+        struct Map { uint8_t cc; uint32_t param; float lo, hi; };
+        static const Map kMap[] = {
+            { 20, kParamTime,    0.0f, 10.0f },
+            { 21, kParamWow,     0.0f, 10.0f },
+            { 22, kParamAge,     0.0f, 10.0f },
+            { 23, kParamMix,     0.0f, 10.0f },
+            { 24, kParamSpring,  0.0f, 10.0f },
+            { 25, kParamRepeats, 0.0f, 10.0f },
+            { 26, kParamBias,    0.0f, 10.0f },
+            { 27, kParamCrinkle, 0.0f, 10.0f },
+            { 28, kParamLowend,  0.0f, 10.0f },
+            { 29, kParamBoost,   0.0f, 10.0f },
+            { 30, kParamHead,    0.0f,  2.0f },
+            { 31, kParamMode,    0.0f,  2.0f },
+            { 32, kParamSosLen,  0.5f, 20.0f },
+        };
+        const float x = static_cast<float>(value) / 127.0f;
+        for (const Map& m : kMap)
+        {
+            if (m.cc == number)
+            {
+                fParams[m.param] = m.lo + (m.hi - m.lo) * x;
+                return;
+            }
+        }
+    }
+
+    // Tap (button, CC 93 or clock beat): set TIME so the echo repeats at
+    // the tapped interval, within the current machine's range.
+    void tapTempo()
+    {
+        if (fLastTap >= 0.0)
+        {
+            const double dt = fSeconds - fLastTap;
+            if (dt >= 0.2 && dt <= 2.0)
+                applyTempo(dt);
+        }
+        fLastTap = fSeconds;
+    }
+
+    void applyTempo(const double seconds)
+    {
+        const int head = static_cast<int>(fParams[kParamHead] + 0.5f);
+        const int mode = static_cast<int>(fParams[kParamMode] + 0.5f);
+        if (head == 2 && mode == 2)                 // Single C: SOS splice
+            return;
+
+        float lo = 0.05f, hi = 0.25f;               // Fixed A
+        if (head == 1)
+        {
+            lo = 0.24f; hi = 1.2f;
+        }
+        else if (head == 2)
+        {
+            if (mode == 0) { lo = 0.025f; hi = 0.77f; }
+            else           { lo = 0.05f;  hi = 1.5f;  }
+        }
+        if (seconds < lo || seconds > hi)
+            return;
+        const float t = 10.0f * std::log(static_cast<float>(seconds) / lo)
+                              / std::log(hi / lo);
+        fParams[kParamTime] = std::max(0.0f, std::min(10.0f, t));
+    }
+
     PluginLV2* const fDsp;
     float fParams[kParamCount];
-    std::vector<float> fDryL, fDryR;
+    std::vector<float> fDryL, fDryR, fZero;
     float fWet = 1.0f;
     float fFadeStep = 0.002f;
+    double fSeconds = 0.0;
+    double fLastTap = -1.0;
+    uint32_t fClockTicks = 0;
 
     static void setEnum(Parameter& p, std::initializer_list<const char*> labels)
     {

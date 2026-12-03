@@ -14,12 +14,16 @@
     "head",
     "mode",
     "sos_len",
-    "sos_clear"
+    "sos_clear",
+    "trails",
+    "clock_sync"
   ],
   "integers": [
     "head",
     "mode",
-    "sos_clear"
+    "sos_clear",
+    "trails",
+    "clock_sync"
   ],
   "ranges": {
     "time": [
@@ -77,6 +81,14 @@
     "sos_len": [
       0.5,
       20.0
+    ],
+    "trails": [
+      0,
+      1
+    ],
+    "clock_sync": [
+      0,
+      1
     ]
   },
   "defaults": {
@@ -93,7 +105,9 @@
     "head": 0.0,
     "mode": 0.0,
     "sos_clear": 0.0,
-    "sos_len": 10.0
+    "sos_len": 10.0,
+    "trails": 0.0,
+    "clock_sync": 0.0
   },
   "presets": [
     {
@@ -112,7 +126,9 @@
         "head": 0.0,
         "mode": 0.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "defaults"
     },
@@ -132,7 +148,9 @@
         "head": 0.0,
         "mode": 0.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: Fixed Head 1, short delay"
     },
@@ -152,7 +170,9 @@
         "head": 0.0,
         "mode": 1.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: Fixed Head 2, dotted 1/8 tap tempo"
     },
@@ -172,7 +192,9 @@
         "head": 0.0,
         "mode": 2.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: Fixed Head 3, long delay; worn-tape age and wow"
     },
@@ -192,7 +214,9 @@
         "head": 1.0,
         "mode": 0.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: Multi Head A selects heads 1 and 2"
     },
@@ -212,7 +236,9 @@
         "head": 2.0,
         "mode": 1.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: wow fully clockwise is a machine in need of service; tape age darkens the repeats"
     },
@@ -232,7 +258,9 @@
         "head": 0.0,
         "mode": 2.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: Spring controls the level of the integrated spring reverb"
     },
@@ -252,7 +280,9 @@
         "head": 0.0,
         "mode": 1.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: REPEATS goes from one repeat to saturated oscillation"
     },
@@ -272,7 +302,9 @@
         "head": 0.0,
         "mode": 0.0,
         "sos_len": 10.0,
-        "sos_clear": 0.0
+        "sos_clear": 0.0,
+        "trails": 0.0,
+        "clock_sync": 0.0
       },
       "source": "manual: under-biased tape has extra high frequency response; low bias is the cleanest"
     }

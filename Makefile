@@ -136,30 +136,30 @@ test-ui: ttl
 	$(CC) -O2 -o build/ui_test tests/ui_test.c -ldl -lm -lX11 -lXtst
 	xvfb-run -a -s "-screen 0 1400x1400x24" build/ui_test \
 	  $(CURDIR)/$(BUNDLE)/$(PLUG)_ui.so http://dataforte.net/plugins/$(PLUG) \
-	  $(CURDIR)/$(BUNDLE)/ 320x560 portmap:lv2_enabled=18 \
+	  $(CURDIR)/$(BUNDLE)/ 320x560 portmap:lv2_enabled=21 \
 	  size:320x560 shot:$(UI_SHOTS)/default.png \
-	  set:4=5 set:5=0 set:6=0 set:7=5 set:8=0 set:9=3 set:10=5 set:11=5 set:12=5 set:13=5 set:14=0 set:15=0 set:16=10 set:17=0 set:18=0 shot:$(UI_SHOTS)/host-values.png \
-	  drag:70,205,-50 expect:4\>7 \
-	  wheel:160,205,5 expect:5=1 \
-	  drag:160,205,60 expect:5\<1 dclick:160,205 expect:5=0 \
-	  click:85,122.5 expect:14=1 \
-	  click:85,122.5 expect:14=2 \
-	  click:85,122.5 expect:14=0 \
-	  click:235,122.5 expect:15=1 \
-	  click:235,122.5 expect:15=2 \
-	  click:235,122.5 expect:15=0 \
-	  click:160,490 expect:18=1 \
+	  set:5=5 set:6=0 set:7=0 set:8=5 set:9=0 set:10=3 set:11=5 set:12=5 set:13=5 set:14=5 set:15=0 set:16=0 set:17=10 set:18=0 set:19=0 set:20=0 set:21=0 shot:$(UI_SHOTS)/host-values.png \
+	  drag:70,205,-50 expect:5\>7 \
+	  wheel:160,205,5 expect:6=1 \
+	  drag:160,205,60 expect:6\<1 dclick:160,205 expect:6=0 \
+	  click:85,122.5 expect:15=1 \
+	  click:85,122.5 expect:15=2 \
+	  click:85,122.5 expect:15=0 \
+	  click:235,122.5 expect:16=1 \
+	  click:235,122.5 expect:16=2 \
+	  click:235,122.5 expect:16=0 \
+	  click:160,490 expect:21=1 \
 	  resize:640x1120 size:640x1120 shot:$(UI_SHOTS)/640x1120.png \
-	  drag:70,305,40 expect:7\<5 \
+	  drag:70,305,40 expect:8\<5 \
 	  resize:480x300 shot:$(UI_SHOTS)/letterbox.png \
-	  click:160,490 expect:18=0 \
+	  click:160,490 expect:21=0 \
 	  program:0,1 shot:$(UI_SHOTS)/preset.png
 
 # CLAP: load through the factory, activate, process, list parameters
 test-clap: ttl
 	mkdir -p build
 	$(CC) -O2 -std=c11 -Idpf/distrho/src -o build/clap_check tests/clap_check.c -ldl -lm
-	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 15
+	build/clap_check bin/$(PLUG).clap net.dataforte.$(PLUG) 17
 
 test-all: test test-clap test-ui test-modgui
 

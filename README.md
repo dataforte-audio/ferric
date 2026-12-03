@@ -50,7 +50,9 @@ and a JACK standalone app.
 | BOOST | 0–10 | ±3 dB output trim, unity at noon |
 | TAPE HEAD | Fixed / Multi / Single | The three machines |
 | MODE | A / B / C | Head selection or speed, per machine |
-| SOS TAP | — | Single C only: click twice; the interval becomes the splice length |
+| TAP | — | Click twice: sets the delay time (Fixed/Multi/Single A/B) or, in Single C, the splice length |
+| TRAILS | off/on | On bypass, let the repeats ring out instead of cutting them |
+| CLOCK SYNC | off/on | Follow incoming MIDI clock (each beat sets the delay time) |
 | SOS LENGTH | 0.5–20 s | The splice length, also exposed to the host for automation |
 | SOS CLEAR | off/on | Single C only: mutes the record head, erasing the loop as the tape passes (hold for one loop length in the desktop UI) |
 
@@ -80,6 +82,32 @@ Each active playback head has its own delay line written with the same
 record signal, so the multi mode produces two coherent echoes. The
 feedback, saturation and age filter live inside each loop; the tone
 controls sit outside so the loop cannot self-oscillate at 85 Hz.
+
+## MIDI and tap tempo
+
+The plugin takes MIDI from the host (LV2 atom, VST3 and CLAP events) on
+every channel. The nine factory patches are programs, so a program change
+recalls them.
+
+| CC | Control | CC | Control |
+|---|---|---|---|
+| 20 | TIME | 26 | TAPE BIAS |
+| 21 | WOW & FLUTTER | 27 | TAPE CRINKLE |
+| 22 | TAPE AGE | 28 | LOW END |
+| 23 | MIX | 29 | BOOST |
+| 24 | SPRING | 30 | TAPE HEAD (0–2) |
+| 25 | REPEATS | 31 | MODE (0–2) |
+| | | 32 | SOS LENGTH (0.5–20 s) |
+
+**CC 93 (≥ 64) taps the tempo**, and so does the faceplate TAP button.
+Two taps convert the interval into the current machine's delay range
+(Fixed 50–250 ms, Multi 240 ms–1.2 s, Single A 25–770 ms, Single B
+50 ms–1.5 s); an interval outside that range is ignored. In Single C the
+tap still sets the sound-on-sound splice length instead.
+
+With **CLOCK SYNC** on, each incoming MIDI clock beat (24 ticks per
+quarter note) is treated as a tap, so the echo follows the clock. Clock
+start/continue/stop reset the tick counter.
 
 ## Presets
 
@@ -155,9 +183,8 @@ Documented honestly; the pedal's DSP is proprietary and was not copied.
   original's analogue mix network is not traced.
 - The input is a clean stereo buffer (no JFET preamp colouring); the
   output boost is a clean ±3 dB trim.
-- No MIDI, tap tempo or expression input yet (the nine factory patches
-  above ship as plugin programs). The parameters are exposed to
-  the host, so a host MIDI map can drive them.
+- No expression-pedal input yet (the nine factory patches above do ship
+  as plugin programs).
 - Mono sources are summed for the tape, while the dry signal keeps its
   stereo image; multi-head mode leans the two heads left/right.
 

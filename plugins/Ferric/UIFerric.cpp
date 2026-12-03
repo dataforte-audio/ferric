@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 
 START_NAMESPACE_DISTRHO
 
@@ -130,8 +131,25 @@ protected:
             } else {
                 const double dt = std::chrono::duration<double>(now - fTapTime).count();
                 if (dt >= 0.2) {
-                    setValue(kParamSosLen,
-                             static_cast<float>(std::max(0.5, std::min(20.0, dt))), true);
+                    const int head = static_cast<int>(fState.value[fe_art::P_HEAD] + 0.5f);
+                    const int mode = static_cast<int>(fState.value[fe_art::P_MODE] + 0.5f);
+                    if (head == 2 && mode == 2) {
+                        /* Single C: the tap sets the sound-on-sound splice */
+                        setValue(kParamSosLen,
+                                 static_cast<float>(std::max(0.5, std::min(20.0, dt))), true);
+                    } else {
+                        /* otherwise it sets the delay time, like TAP on the pedal */
+                        double lo = 0.05, hi = 0.25;
+                        if (head == 1) { lo = 0.24; hi = 1.2; }
+                        else if (head == 2) {
+                            if (mode == 0) { lo = 0.025; hi = 0.77; }
+                            else           { lo = 0.05;  hi = 1.5;  }
+                        }
+                        const double d = std::max(lo, std::min(hi, dt));
+                        const float t = static_cast<float>(
+                            10.0 * std::log(d / lo) / std::log(hi / lo));
+                        setValue(kParamTime, t, true);
+                    }
                     fTapArmed = false;
                 } else {
                     fTapTime = now;
