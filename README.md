@@ -155,7 +155,8 @@ Documented honestly; the pedal's DSP is proprietary and was not copied.
   original's analogue mix network is not traced.
 - The input is a clean stereo buffer (no JFET preamp colouring); the
   output boost is a clean ±3 dB trim.
-- No MIDI, tap tempo or preset bank yet. The parameters are exposed to
+- No MIDI, tap tempo or expression input yet (the nine factory patches
+  above ship as plugin programs). The parameters are exposed to
   the host, so a host MIDI map can drive them.
 - Mono sources are summed for the tape, while the dry signal keeps its
   stereo image; multi-head mode leans the two heads left/right.
