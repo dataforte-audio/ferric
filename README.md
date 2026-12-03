@@ -142,9 +142,12 @@ Documented honestly; the pedal's DSP is proprietary and was not copied.
   is the separate CLEAR button.
 - The TIME law between the documented endpoints is exponential; the
   original's exact taper is not published.
-- Wow/flutter rates and depths, the crinkle behaviour, the bias law, the
-  head-bump shape and the spring tank are original models; the manual
-  describes their character, not their numbers.
+- Wow and flutter use the pedal's two 11-point depth laws (0.2 % wow and
+  0.1 % flutter at maximum, interpolated linearly in pot travel); the LFO
+  rates, the slow drift and the crinkle behaviour remain original models.
+- The spring tank's decay follows the recovered 1.1 s → 4.0 s curve with
+  the SPRING control; the allpass/comb topology and the tank's voicing are
+  our own model (the pedal's tank is not documented).
 - TAPE AGE follows the eleven-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz
   progression with linear interpolation in pot travel, i.e. the same
   piecewise-linear table shape the hardware uses for its knob laws.

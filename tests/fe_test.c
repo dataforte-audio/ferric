@@ -444,6 +444,54 @@ main(int argc, char **argv)
     check(db(rms[1]) < db(rms[0]) - 3.0, msg);
   }
 
+  /* WOW & FLUTTER: the pedal's depth laws (0.2 % wow, 0.1 % flutter at
+     maximum) must produce modulation sidebands, and none with the knob
+     at zero. Probes the flutter sideband at 1011 Hz (10.9 Hz rate). */
+  {
+    double sr = 48000.0;
+    double sb[2];
+    for (int k = 0; k < 2; ++k) {
+      defaults();
+      ctrl[1]  = k ? 10.0f : 0.0f;   /* wow */
+      ctrl[0]  = 10.0f;              /* time */
+      ctrl[3]  = 10.0f;              /* mix: wet only */
+      ctrl[10] = 2.0f;               /* head: single */
+      ctrl[11] = 1.0f;               /* mode B: 1.5 s */
+      LV2_Handle h = open_plugin(sr);
+      warm(h, sr, 1.5);
+      int total = (int)(3.0 * sr), pos = 0;
+      double rc = 0.0, ic = 0.0, rs = 0.0, is = 0.0;
+      long nacc = 0;
+      while (pos < total) {
+        int b = total - pos > BLOCK ? BLOCK : total - pos;
+        for (int i = 0; i < b; ++i) {
+          double t = (double)(pos + i) / sr;
+          inL[i] = inR[i] = (float)(0.2 * sin(2 * M_PI * 1000.0 * t));
+        }
+        desc->run(h, (uint32_t)b);
+        for (int i = 0; i < b; ++i) {
+          double t = (double)(pos + i) / sr;
+          if (t < 1.8)
+            continue;
+          double a = 2 * M_PI * 1000.0 * t;
+          double s = 2 * M_PI * 1011.0 * t;
+          rc += outL[i] * cos(a);  ic += outL[i] * sin(a);
+          rs += outL[i] * cos(s);  is += outL[i] * sin(s);
+          ++nacc;
+        }
+        pos += b;
+      }
+      double car  = sqrt(rc * rc + ic * ic) / (nacc ? nacc : 1);
+      double side = sqrt(rs * rs + is * is) / (nacc ? nacc : 1);
+      sb[k] = db(side / (car > 1e-12 ? car : 1e-12));
+      close_plugin(h);
+    }
+    char msg[160];
+    snprintf(msg, sizeof(msg),
+             "WOW & FLUTTER sidebands: off %.1f dB, max %.1f dB", sb[0], sb[1]);
+    check(sb[1] > sb[0] + 20.0 && sb[1] > -30.0, msg);
+  }
+
   /* silence: with mix up and no input the output is only tape hiss */
   {
     defaults();

@@ -113,10 +113,15 @@ flut_lfo = os.osc(f_flut);
 slow_lfo = os.osc(f_slow);
 drift    = no.noise : fi.lowpass(1, 0.8);
 
-// Fraction of the delay time. At maximum this is about 0.4 %, which is
-// a clearly audible but still musical amount on a 1.5 s echo.
-mod_amt = wow/10 * (0.0016*wow_lfo + 0.00050*flut_lfo
-                    + 0.00035*slow_lfo + 0.0011*drift);
+// The pedal's two depth laws (in percent of the delay time) top out at
+// 0.2 % wow and 0.1 % flutter; the knob drives both through its table.
+// The slow drift and filtered-noise wander stay original.
+wow_dep(a)  = lut11(a, 0.0, 0.01, 0.03, 0.05, 0.07, 0.087,
+                       0.098, 0.11, 0.115, 0.2, 0.2);
+flut_dep(a) = lut11(a, 0.0, 0.01, 0.02, 0.03, 0.04, 0.04,
+                       0.05, 0.06, 0.07, 0.08, 0.1);
+mod_amt = 0.01*(wow_dep(wow)*wow_lfo + flut_dep(wow)*flut_lfo)
+          + wow/10*(0.00035*slow_lfo + 0.0011*drift);
 modf = 1.0 + mod_amt;
 
 dA_s = dA*modf*ma.SR;
@@ -135,20 +140,26 @@ drive    = 0.85 + 1.25*bn;                  // record amplifier drive
 bias_hf  = 3.0 - 8.0*bn;                    // dB at 3 kHz, record EQ
 wet_trim = 1.0 - 0.30*bn;                   // over-bias loses level
 
-// Tape age: bandwidth from a fresh 18 kHz tape down to a worn 2 kHz.
-// The pedal stores the progression as an 11-point table and interpolates
-// it linearly in pot travel (knob 0..10), so the shape is a hand-tuned
-// curve rather than an exponential: 18 15 12 10 8 6 5 4 3 2.4 2 kHz.
-age_lut(a) = ba.if(a < 1.0, 18000.0 + (15000.0-18000.0)*a,
-             ba.if(a < 2.0, 15000.0 + (12000.0-15000.0)*(a-1.0),
-             ba.if(a < 3.0, 12000.0 + (10000.0-12000.0)*(a-2.0),
-             ba.if(a < 4.0, 10000.0 + ( 8000.0-10000.0)*(a-3.0),
-             ba.if(a < 5.0,  8000.0 + ( 6000.0- 8000.0)*(a-4.0),
-             ba.if(a < 6.0,  6000.0 + ( 5000.0- 6000.0)*(a-5.0),
-             ba.if(a < 7.0,  5000.0 + ( 4000.0- 5000.0)*(a-6.0),
-             ba.if(a < 8.0,  4000.0 + ( 3000.0- 4000.0)*(a-7.0),
-             ba.if(a < 9.0,  3000.0 + ( 2400.0- 3000.0)*(a-8.0),
-                             2400.0 + ( 2000.0- 2400.0)*(a-9.0)))))))));
+// The pedal stores its knob laws as small tables and interpolates them
+// linearly in pot travel, so an 0..10 control is a hand-tuned 11-point
+// curve rather than a closed form.  Every table below reproduces that
+// shape; the values are the ones read out of the pedal's firmware.
+lut11(a, c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10) =
+    ba.if(a < 1.0, c0 + (c1-c0)*a,
+    ba.if(a < 2.0, c1 + (c2-c1)*(a-1.0),
+    ba.if(a < 3.0, c2 + (c3-c2)*(a-2.0),
+    ba.if(a < 4.0, c3 + (c4-c3)*(a-3.0),
+    ba.if(a < 5.0, c4 + (c5-c4)*(a-4.0),
+    ba.if(a < 6.0, c5 + (c6-c5)*(a-5.0),
+    ba.if(a < 7.0, c6 + (c7-c6)*(a-6.0),
+    ba.if(a < 8.0, c7 + (c8-c7)*(a-7.0),
+    ba.if(a < 9.0, c8 + (c9-c8)*(a-8.0),
+                   c9 + (c10-c9)*(a-9.0)))))))));
+
+// Tape age: bandwidth from a fresh 18 kHz tape down to a worn 2 kHz
+// (18 15 12 10 8 6 5 4 3 2.4 2 kHz).
+age_lut(a) = lut11(a, 18000.0, 15000.0, 12000.0, 10000.0, 8000.0,
+                      6000.0,  5000.0,  4000.0,  3000.0, 2400.0, 2000.0);
 f_age = age_lut(age);
 
 // Low End Contour: +/-6 dB low shelf at 120 Hz, flat at noon.
@@ -213,10 +224,19 @@ ap(d, g, x) = loop ~ (0.0) with {
     loop(p) = (0.0 - g*x) + xd + g*(p : de.fdelay(4096, d*ma.SR));
 };
 
-comb(d, g, x) = loop ~ (0.0) with {
+comb(d, x) = loop ~ (0.0) with {
+    g = pow(10.0, 0.0 - 3.0*d/t60);
     loop(p) = x + g*(p : de.delay(8192, int(d*ma.SR))
                        : fi.lowpass(1, 3800));
 };
+
+// The tank's decay rises from 1.1 s to 4.0 s with the SPRING control
+// (values read from the pedal); the feedback follows from the loop
+// length, T60 = 3*d/log10(1/g).  Identified from the firmware table,
+// assigned to SPRING by elimination - see the README.
+spring_t60(a) = lut11(a, 1.1, 1.3, 1.5, 1.8, 2.1, 2.5, 2.9, 3.4,
+                         4.0, 4.0, 4.0);
+t60 = spring_t60(spring);
 
 spring_tank(x) = x
     : fi.highpass(1, 170)
@@ -227,8 +247,8 @@ spring_tank(x) = x
     : ap(0.0023, -0.45)
     : ap(0.0031,  0.40)
     : ap(0.0043, -0.35)
-    : comb(0.029, 0.72)
-    : comb(0.037, 0.68)
+    : comb(0.029)
+    : comb(0.037)
     : *(0.45);
 
 
