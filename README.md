@@ -2,6 +2,8 @@
 
 <p align="center"><img src="screenshot.png" width="320" alt="Ferric pedal face"></p>
 
+[![Test](https://github.com/dataforte-audio/ferric/actions/workflows/test.yml/badge.svg)](https://github.com/dataforte-audio/ferric/actions/workflows/test.yml)
+
 **Ferric** is a tape echo with three virtual tape machines, each with three
 modes: a fixed playback head, a multi-head pair, and a sliding single head.
 It follows the documented control set and delay ranges of the Strymon
