@@ -145,8 +145,9 @@ Documented honestly; the pedal's DSP is proprietary and was not copied.
 - Wow/flutter rates and depths, the crinkle behaviour, the bias law, the
   head-bump shape and the spring tank are original models; the manual
   describes their character, not their numbers.
-- TAPE AGE uses an exponential 18 kHz → 2 kHz curve fitted to the pedal's
-  eleven-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz progression.
+- TAPE AGE follows the eleven-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz
+  progression with linear interpolation in pot travel, i.e. the same
+  piecewise-linear table shape the hardware uses for its knob laws.
 - The mix law is cubic in the pot to place 50/50 at 3 o'clock; the
   original's analogue mix network is not traced.
 - The input is a clean stereo buffer (no JFET preamp colouring); the

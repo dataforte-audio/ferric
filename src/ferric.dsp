@@ -136,9 +136,20 @@ bias_hf  = 3.0 - 8.0*bn;                    // dB at 3 kHz, record EQ
 wet_trim = 1.0 - 0.30*bn;                   // over-bias loses level
 
 // Tape age: bandwidth from a fresh 18 kHz tape down to a worn 2 kHz.
-// The 11-step 18/15/12/10/8/6/5/4/3/2.4/2 kHz progression is very close
-// to an exponential with these endpoints, which is what we use here.
-f_age = 18000*pow(2000/18000, age/10);
+// The pedal stores the progression as an 11-point table and interpolates
+// it linearly in pot travel (knob 0..10), so the shape is a hand-tuned
+// curve rather than an exponential: 18 15 12 10 8 6 5 4 3 2.4 2 kHz.
+age_lut(a) = ba.if(a < 1.0, 18000.0 + (15000.0-18000.0)*a,
+             ba.if(a < 2.0, 15000.0 + (12000.0-15000.0)*(a-1.0),
+             ba.if(a < 3.0, 12000.0 + (10000.0-12000.0)*(a-2.0),
+             ba.if(a < 4.0, 10000.0 + ( 8000.0-10000.0)*(a-3.0),
+             ba.if(a < 5.0,  8000.0 + ( 6000.0- 8000.0)*(a-4.0),
+             ba.if(a < 6.0,  6000.0 + ( 5000.0- 6000.0)*(a-5.0),
+             ba.if(a < 7.0,  5000.0 + ( 4000.0- 5000.0)*(a-6.0),
+             ba.if(a < 8.0,  4000.0 + ( 3000.0- 4000.0)*(a-7.0),
+             ba.if(a < 9.0,  3000.0 + ( 2400.0- 3000.0)*(a-8.0),
+                             2400.0 + ( 2000.0- 2400.0)*(a-9.0)))))))));
+f_age = age_lut(age);
 
 // Low End Contour: +/-6 dB low shelf at 120 Hz, flat at noon.
 low_db = (lowend - 5.0)/5.0*6.0;
