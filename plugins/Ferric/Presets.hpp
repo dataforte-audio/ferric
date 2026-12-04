@@ -34,6 +34,7 @@ constexpr Entry kEntries[] = {
     { "Spring wash - long repeats into the tank", { 7.5f, 3.0f, 4.0f, 7.0f, 7.0f, 6.0f, 5.0f, 4.0f, 5.0f, 5.0f, 0.0f, 2.0f, 10.0f, 0.0f, 0.0f, 0.0f } },
     { "Infinite - repeats at saturation", { 5.0f, 2.0f, 3.0f, 6.0f, 0.0f, 10.0f, 5.0f, 3.0f, 5.0f, 5.0f, 0.0f, 1.0f, 10.0f, 0.0f, 0.0f, 0.0f } },
     { "Bright under-bias - extra high end", { 3.0f, 0.5f, 0.0f, 4.5f, 0.0f, 3.0f, 1.5f, 2.0f, 3.0f, 5.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f } },
+    { "Hermanos Gutiérrez - Alejandro's slapback layer", { 3.5f, 3.0f, 3.5f, 3.5f, 0.0f, 3.0f, 5.0f, 5.0f, 5.0f, 5.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f } },
 };
 constexpr unsigned kCount = sizeof(kEntries) / sizeof(kEntries[0]);
 

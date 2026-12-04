@@ -103,5 +103,15 @@
       "lowend": 3
     },
     "source": "manual: under-biased tape has extra high frequency response; low bias is the cleanest"
+  },
+  {
+    "name": "Hermanos Gutiérrez - Alejandro's slapback layer",
+    "values": {
+      "time": 3.5,
+      "wow": 3,
+      "age": 3.5,
+      "mix": 3.5
+    },
+    "source": "artist photo: Alejandro Gutiérrez (Hermanos Gutiérrez) El Capistan, 2023 Premier Guitar rig rundown; TAPE HEAD fixed, MODE A, all five knobs at ~10:30 (pot 3.5); secondary bias/crinkle/spring not visible, left at defaults"
   }
 ]
